@@ -1,4 +1,4 @@
-use crawlora_shop_app::{Client, ShopAppSearchParams, ModelShopappSearchResponseDoc};
+use crawlora_shop_app::{Client, ModelShopappSearchResponseDoc, ShopAppSearchParams};
 
 #[tokio::main]
 async fn main() -> Result<(), Box<dyn std::error::Error>> {

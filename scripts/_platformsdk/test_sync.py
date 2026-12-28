@@ -54,6 +54,12 @@ def _operation(platform: str, suffix: str, *, description: str = "A fixture oper
 
 # Preserve the argument names and wire locations used by the scaffold examples.
 _EXAMPLE_PARAMETERS = {
+    "ikea-search": [("q", "query", "string", True)],
+    "ikea-categories": [],
+    "vinted-catalog": [("search_text", "query", "string", True)],
+    "vinted-categories": [],
+    "epicgames-search": [("keywords", "query", "string", False), ("count", "query", "integer", False)],
+    "epicgames-categories": [("locale", "query", "string", False)],
     "mercari-search": [("query", "query", "string", False)],
     "mercari-autocomplete": [("query", "query", "string", False)],
     "shop-app-search": [("query", "query", "string", False), ("limit", "query", "integer", False)],
@@ -211,6 +217,9 @@ _EXAMPLE_PARAMETERS = {
 
 def _raw_spec(platform: str, *, extra: bool = False) -> dict:
     operation_ids = {
+        "ikea": [("search", "search"), ("categories", "categories")],
+        "vinted": [("catalog", "catalog"), ("categories", "categories")],
+        "epicgames": [("search", "search"), ("categories", "categories")],
         "mercari": [("search", "search"), ("autocomplete", "autocomplete")],
         "shop-app": [("search", "search"), ("categories", "categories")],
         "kroger": [("search", "search"), ("categories", "categories")],

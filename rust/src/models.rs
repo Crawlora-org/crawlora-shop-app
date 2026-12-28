@@ -17,23 +17,51 @@ pub struct ModelAppResponse {
 
 #[derive(Debug, Clone, Default, Serialize, Deserialize)]
 pub struct ModelShopappAnalysisResponse {
-    #[serde(rename = "currencies", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "currencies",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub currencies: Option<Vec<String>>,
     #[serde(rename = "discounts", default, skip_serializing_if = "Option::is_none")]
     pub discounts: Option<ModelShopappDiscountSummary>,
-    #[serde(rename = "groups_count", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "groups_count",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub groups_count: Option<i64>,
-    #[serde(rename = "prices_by_currency", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "prices_by_currency",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub prices_by_currency: Option<Vec<ModelShopappCurrencyPriceSummary>>,
-    #[serde(rename = "products_count", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "products_count",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub products_count: Option<i64>,
     #[serde(rename = "query", default, skip_serializing_if = "Option::is_none")]
     pub query: Option<String>,
-    #[serde(rename = "sale_count", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "sale_count",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub sale_count: Option<i64>,
-    #[serde(rename = "sampled_product_ids", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "sampled_product_ids",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub sampled_product_ids: Option<Vec<String>>,
-    #[serde(rename = "shops_count", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "shops_count",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub shops_count: Option<i64>,
     #[serde(rename = "top_shops", default, skip_serializing_if = "Option::is_none")]
     pub top_shops: Option<Vec<ModelShopappShopSummary>>,
@@ -43,7 +71,11 @@ pub struct ModelShopappAnalysisResponse {
 
 #[derive(Debug, Clone, Default, Serialize, Deserialize)]
 pub struct ModelShopappCategoriesResponse {
-    #[serde(rename = "categories", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "categories",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub categories: Option<Vec<ModelShopappCategoryItem>>,
     #[serde(flatten)]
     pub additional: BTreeMap<String, Value>,
@@ -55,7 +87,11 @@ pub struct ModelShopappCategoryItem {
     pub children: Option<Vec<ModelShopappCategoryItem>>,
     #[serde(rename = "gid", default, skip_serializing_if = "Option::is_none")]
     pub gid: Option<String>,
-    #[serde(rename = "has_children", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "has_children",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub has_children: Option<bool>,
     #[serde(rename = "id", default, skip_serializing_if = "Option::is_none")]
     pub id: Option<String>,
@@ -101,11 +137,23 @@ pub struct ModelShopappCurrencyPriceSummary {
 
 #[derive(Debug, Clone, Default, Serialize, Deserialize)]
 pub struct ModelShopappDiscountSummary {
-    #[serde(rename = "average_percent", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "average_percent",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub average_percent: Option<f64>,
-    #[serde(rename = "max_percent", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "max_percent",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub max_percent: Option<f64>,
-    #[serde(rename = "min_percent", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "min_percent",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub min_percent: Option<f64>,
     #[serde(flatten)]
     pub additional: BTreeMap<String, Value>,
@@ -131,7 +179,11 @@ pub struct ModelShopappLocationAddress {
     pub city: Option<String>,
     #[serde(rename = "country", default, skip_serializing_if = "Option::is_none")]
     pub country: Option<String>,
-    #[serde(rename = "postal_code", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "postal_code",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub postal_code: Option<String>,
     #[serde(rename = "zone_code", default, skip_serializing_if = "Option::is_none")]
     pub zone_code: Option<String>,
@@ -155,29 +207,57 @@ pub struct ModelShopappProductDetail {
     pub available: Option<bool>,
     #[serde(rename = "currency", default, skip_serializing_if = "Option::is_none")]
     pub currency: Option<String>,
-    #[serde(rename = "description", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "description",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub description: Option<String>,
-    #[serde(rename = "external_url", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "external_url",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub external_url: Option<String>,
     #[serde(rename = "id", default, skip_serializing_if = "Option::is_none")]
     pub id: Option<String>,
     #[serde(rename = "images", default, skip_serializing_if = "Option::is_none")]
     pub images: Option<Vec<ModelShopappImageItem>>,
-    #[serde(rename = "option_groups", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "option_groups",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub option_groups: Option<Vec<ModelShopappOptionGroup>>,
-    #[serde(rename = "original_price", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "original_price",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub original_price: Option<f64>,
     #[serde(rename = "price", default, skip_serializing_if = "Option::is_none")]
     pub price: Option<f64>,
     #[serde(rename = "rating", default, skip_serializing_if = "Option::is_none")]
     pub rating: Option<f64>,
-    #[serde(rename = "related_products", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "related_products",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub related_products: Option<Vec<ModelShopappProductItem>>,
     #[serde(rename = "reviews", default, skip_serializing_if = "Option::is_none")]
     pub reviews: Option<Vec<ModelShopappReviewItem>>,
-    #[serde(rename = "reviews_count", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "reviews_count",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub reviews_count: Option<i64>,
-    #[serde(rename = "shop_handle", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "shop_handle",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub shop_handle: Option<String>,
     #[serde(rename = "shop_id", default, skip_serializing_if = "Option::is_none")]
     pub shop_id: Option<String>,
@@ -189,7 +269,11 @@ pub struct ModelShopappProductDetail {
     pub title: Option<String>,
     #[serde(rename = "url", default, skip_serializing_if = "Option::is_none")]
     pub url: Option<String>,
-    #[serde(rename = "variant_id", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "variant_id",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub variant_id: Option<String>,
     #[serde(flatten)]
     pub additional: BTreeMap<String, Value>,
@@ -207,9 +291,17 @@ pub struct ModelShopappProductDetailResponse {
 pub struct ModelShopappProductItem {
     #[serde(rename = "currency", default, skip_serializing_if = "Option::is_none")]
     pub currency: Option<String>,
-    #[serde(rename = "group_query", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "group_query",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub group_query: Option<String>,
-    #[serde(rename = "group_title", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "group_title",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub group_title: Option<String>,
     #[serde(rename = "id", default, skip_serializing_if = "Option::is_none")]
     pub id: Option<String>,
@@ -219,7 +311,11 @@ pub struct ModelShopappProductItem {
     pub image_alt: Option<String>,
     #[serde(rename = "on_sale", default, skip_serializing_if = "Option::is_none")]
     pub on_sale: Option<bool>,
-    #[serde(rename = "original_price", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "original_price",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub original_price: Option<f64>,
     #[serde(rename = "position", default, skip_serializing_if = "Option::is_none")]
     pub position: Option<i64>,
@@ -233,7 +329,11 @@ pub struct ModelShopappProductItem {
     pub title: Option<String>,
     #[serde(rename = "url", default, skip_serializing_if = "Option::is_none")]
     pub url: Option<String>,
-    #[serde(rename = "variant_id", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "variant_id",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub variant_id: Option<String>,
     #[serde(flatten)]
     pub additional: BTreeMap<String, Value>,
@@ -241,7 +341,11 @@ pub struct ModelShopappProductItem {
 
 #[derive(Debug, Clone, Default, Serialize, Deserialize)]
 pub struct ModelShopappProductShopResponse {
-    #[serde(rename = "product_id", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "product_id",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub product_id: Option<String>,
     #[serde(rename = "shop", default, skip_serializing_if = "Option::is_none")]
     pub shop: Option<ModelShopappShopDetail>,
@@ -251,7 +355,11 @@ pub struct ModelShopappProductShopResponse {
 
 #[derive(Debug, Clone, Default, Serialize, Deserialize)]
 pub struct ModelShopappProductVariantResponse {
-    #[serde(rename = "product_id", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "product_id",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub product_id: Option<String>,
     #[serde(rename = "variant", default, skip_serializing_if = "Option::is_none")]
     pub variant: Option<ModelShopappVariantItem>,
@@ -263,7 +371,11 @@ pub struct ModelShopappProductVariantResponse {
 pub struct ModelShopappRelatedResponse {
     #[serde(rename = "limit", default, skip_serializing_if = "Option::is_none")]
     pub limit: Option<i64>,
-    #[serde(rename = "product_id", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "product_id",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub product_id: Option<String>,
     #[serde(rename = "products", default, skip_serializing_if = "Option::is_none")]
     pub products: Option<Vec<ModelShopappProductItem>>,
@@ -279,7 +391,11 @@ pub struct ModelShopappReviewItem {
     pub body: Option<String>,
     #[serde(rename = "date", default, skip_serializing_if = "Option::is_none")]
     pub date: Option<String>,
-    #[serde(rename = "helpful_count", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "helpful_count",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub helpful_count: Option<i64>,
     #[serde(rename = "id", default, skip_serializing_if = "Option::is_none")]
     pub id: Option<String>,
@@ -289,7 +405,11 @@ pub struct ModelShopappReviewItem {
     pub rating: Option<f64>,
     #[serde(rename = "title", default, skip_serializing_if = "Option::is_none")]
     pub title: Option<String>,
-    #[serde(rename = "variant_label", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "variant_label",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub variant_label: Option<String>,
     #[serde(flatten)]
     pub additional: BTreeMap<String, Value>,
@@ -319,7 +439,11 @@ pub struct ModelShopappReviewProduct {
 pub struct ModelShopappReviewsResponse {
     #[serde(rename = "limit", default, skip_serializing_if = "Option::is_none")]
     pub limit: Option<i64>,
-    #[serde(rename = "product_id", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "product_id",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub product_id: Option<String>,
     #[serde(rename = "reviews", default, skip_serializing_if = "Option::is_none")]
     pub reviews: Option<Vec<ModelShopappReviewItem>>,
@@ -329,9 +453,17 @@ pub struct ModelShopappReviewsResponse {
 
 #[derive(Debug, Clone, Default, Serialize, Deserialize)]
 pub struct ModelShopappSearchGroup {
-    #[serde(rename = "product_ids", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "product_ids",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub product_ids: Option<Vec<String>>,
-    #[serde(rename = "products_seen", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "products_seen",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub products_seen: Option<i64>,
     #[serde(rename = "query", default, skip_serializing_if = "Option::is_none")]
     pub query: Option<String>,
@@ -373,9 +505,17 @@ pub struct ModelShopappShopCollection {
 pub struct ModelShopappShopDetail {
     #[serde(rename = "banner", default, skip_serializing_if = "Option::is_none")]
     pub banner: Option<String>,
-    #[serde(rename = "collections", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "collections",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub collections: Option<Vec<ModelShopappShopCollection>>,
-    #[serde(rename = "description", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "description",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub description: Option<String>,
     #[serde(rename = "handle", default, skip_serializing_if = "Option::is_none")]
     pub handle: Option<String>,
@@ -387,11 +527,23 @@ pub struct ModelShopappShopDetail {
     pub name: Option<String>,
     #[serde(rename = "rating", default, skip_serializing_if = "Option::is_none")]
     pub rating: Option<f64>,
-    #[serde(rename = "reviews_count", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "reviews_count",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub reviews_count: Option<i64>,
-    #[serde(rename = "shopify_id", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "shopify_id",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub shopify_id: Option<String>,
-    #[serde(rename = "storefront", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "storefront",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub storefront: Option<String>,
     #[serde(rename = "url", default, skip_serializing_if = "Option::is_none")]
     pub url: Option<String>,
@@ -423,13 +575,25 @@ pub struct ModelShopappShopLocationsResponse {
     pub limit: Option<i64>,
     #[serde(rename = "locations", default, skip_serializing_if = "Option::is_none")]
     pub locations: Option<Vec<ModelShopappShopLocationItem>>,
-    #[serde(rename = "next_cursor", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "next_cursor",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub next_cursor: Option<String>,
-    #[serde(rename = "shop_handle", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "shop_handle",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub shop_handle: Option<String>,
     #[serde(rename = "shop_id", default, skip_serializing_if = "Option::is_none")]
     pub shop_id: Option<String>,
-    #[serde(rename = "total_count", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "total_count",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub total_count: Option<i64>,
     #[serde(flatten)]
     pub additional: BTreeMap<String, Value>,
@@ -437,17 +601,33 @@ pub struct ModelShopappShopLocationsResponse {
 
 #[derive(Debug, Clone, Default, Serialize, Deserialize)]
 pub struct ModelShopappShopProductsResponse {
-    #[serde(rename = "collection", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "collection",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub collection: Option<ModelShopappShopCollection>,
-    #[serde(rename = "collection_id", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "collection_id",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub collection_id: Option<String>,
     #[serde(rename = "limit", default, skip_serializing_if = "Option::is_none")]
     pub limit: Option<i64>,
-    #[serde(rename = "next_cursor", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "next_cursor",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub next_cursor: Option<String>,
     #[serde(rename = "products", default, skip_serializing_if = "Option::is_none")]
     pub products: Option<Vec<ModelShopappProductItem>>,
-    #[serde(rename = "shop_handle", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "shop_handle",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub shop_handle: Option<String>,
     #[serde(rename = "sort_by", default, skip_serializing_if = "Option::is_none")]
     pub sort_by: Option<String>,
@@ -467,15 +647,27 @@ pub struct ModelShopappShopResponse {
 pub struct ModelShopappShopReviewsResponse {
     #[serde(rename = "limit", default, skip_serializing_if = "Option::is_none")]
     pub limit: Option<i64>,
-    #[serde(rename = "next_cursor", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "next_cursor",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub next_cursor: Option<String>,
     #[serde(rename = "reviews", default, skip_serializing_if = "Option::is_none")]
     pub reviews: Option<Vec<ModelShopappReviewItem>>,
-    #[serde(rename = "shop_handle", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "shop_handle",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub shop_handle: Option<String>,
     #[serde(rename = "shop_id", default, skip_serializing_if = "Option::is_none")]
     pub shop_id: Option<String>,
-    #[serde(rename = "total_count", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "total_count",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub total_count: Option<i64>,
     #[serde(flatten)]
     pub additional: BTreeMap<String, Value>,
@@ -495,7 +687,11 @@ pub struct ModelShopappShopSummary {
 
 #[derive(Debug, Clone, Default, Serialize, Deserialize)]
 pub struct ModelShopappShopTypeaheadItem {
-    #[serde(rename = "collection", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "collection",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub collection: Option<ModelShopappShopCollection>,
     #[serde(rename = "id", default, skip_serializing_if = "Option::is_none")]
     pub id: Option<String>,
@@ -519,11 +715,19 @@ pub struct ModelShopappShopTypeaheadResponse {
     pub limit: Option<i64>,
     #[serde(rename = "query", default, skip_serializing_if = "Option::is_none")]
     pub query: Option<String>,
-    #[serde(rename = "shop_handle", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "shop_handle",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub shop_handle: Option<String>,
     #[serde(rename = "shop_id", default, skip_serializing_if = "Option::is_none")]
     pub shop_id: Option<String>,
-    #[serde(rename = "suggestions", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "suggestions",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub suggestions: Option<Vec<ModelShopappShopTypeaheadItem>>,
     #[serde(flatten)]
     pub additional: BTreeMap<String, Value>,
@@ -535,7 +739,11 @@ pub struct ModelShopappSuggestResponse {
     pub limit: Option<i64>,
     #[serde(rename = "query", default, skip_serializing_if = "Option::is_none")]
     pub query: Option<String>,
-    #[serde(rename = "suggestions", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "suggestions",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub suggestions: Option<Vec<ModelShopappSuggestionItem>>,
     #[serde(flatten)]
     pub additional: BTreeMap<String, Value>,
@@ -547,7 +755,11 @@ pub struct ModelShopappSuggestionItem {
     pub image: Option<String>,
     #[serde(rename = "rating", default, skip_serializing_if = "Option::is_none")]
     pub rating: Option<f64>,
-    #[serde(rename = "shop_handle", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "shop_handle",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub shop_handle: Option<String>,
     #[serde(rename = "shop_id", default, skip_serializing_if = "Option::is_none")]
     pub shop_id: Option<String>,
@@ -565,7 +777,11 @@ pub struct ModelShopappSuggestionItem {
 
 #[derive(Debug, Clone, Default, Serialize, Deserialize)]
 pub struct ModelShopappVariantItem {
-    #[serde(rename = "available_for_sale", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "available_for_sale",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub available_for_sale: Option<bool>,
     #[serde(rename = "currency", default, skip_serializing_if = "Option::is_none")]
     pub currency: Option<String>,
@@ -577,11 +793,19 @@ pub struct ModelShopappVariantItem {
     pub image: Option<ModelShopappImageItem>,
     #[serde(rename = "options", default, skip_serializing_if = "Option::is_none")]
     pub options: Option<std::collections::BTreeMap<String, String>>,
-    #[serde(rename = "original_price", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "original_price",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub original_price: Option<f64>,
     #[serde(rename = "price", default, skip_serializing_if = "Option::is_none")]
     pub price: Option<f64>,
-    #[serde(rename = "requires_shipping", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "requires_shipping",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub requires_shipping: Option<bool>,
     #[serde(rename = "title", default, skip_serializing_if = "Option::is_none")]
     pub title: Option<String>,
@@ -593,7 +817,11 @@ pub struct ModelShopappVariantItem {
 pub struct ModelShopappVariantsResponse {
     #[serde(rename = "limit", default, skip_serializing_if = "Option::is_none")]
     pub limit: Option<i64>,
-    #[serde(rename = "product_id", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "product_id",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub product_id: Option<String>,
     #[serde(rename = "variants", default, skip_serializing_if = "Option::is_none")]
     pub variants: Option<Vec<ModelShopappVariantItem>>,

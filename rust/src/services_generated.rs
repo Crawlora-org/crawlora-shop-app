@@ -13,7 +13,9 @@ pub struct Services {
 impl Services {
     pub(crate) fn new(inner: Arc<ClientInner>) -> Self {
         Self {
-            shop_app: ShopAppApi { inner: Arc::clone(&inner) },
+            shop_app: ShopAppApi {
+                inner: Arc::clone(&inner),
+            },
         }
     }
 }
@@ -173,100 +175,159 @@ pub struct ShopAppApi {
 
 impl ShopAppApi {
     pub async fn analysis(&self, params: ShopAppAnalysisParams) -> Result<ApiResponse, Error> {
-        self.inner.call("shop-app-analysis", &params, RequestOptions::default()).await
+        self.inner
+            .call("shop-app-analysis", &params, RequestOptions::default())
+            .await
     }
 
     pub async fn categories(&self, params: ShopAppCategoriesParams) -> Result<ApiResponse, Error> {
-        self.inner.call("shop-app-categories", &params, RequestOptions::default()).await
+        self.inner
+            .call("shop-app-categories", &params, RequestOptions::default())
+            .await
     }
 
     pub async fn product(&self, params: ShopAppProductParams) -> Result<ApiResponse, Error> {
-        self.inner.call("shop-app-product", &params, RequestOptions::default()).await
+        self.inner
+            .call("shop-app-product", &params, RequestOptions::default())
+            .await
     }
 
     pub async fn product_related(
         &self,
         params: ShopAppProductRelatedParams,
     ) -> Result<ApiResponse, Error> {
-        self.inner.call("shop-app-product-related", &params, RequestOptions::default()).await
+        self.inner
+            .call(
+                "shop-app-product-related",
+                &params,
+                RequestOptions::default(),
+            )
+            .await
     }
 
     pub async fn product_reviews(
         &self,
         params: ShopAppProductReviewsParams,
     ) -> Result<ApiResponse, Error> {
-        self.inner.call("shop-app-product-reviews", &params, RequestOptions::default()).await
+        self.inner
+            .call(
+                "shop-app-product-reviews",
+                &params,
+                RequestOptions::default(),
+            )
+            .await
     }
 
     pub async fn product_shop(
         &self,
         params: ShopAppProductShopParams,
     ) -> Result<ApiResponse, Error> {
-        self.inner.call("shop-app-product-shop", &params, RequestOptions::default()).await
+        self.inner
+            .call("shop-app-product-shop", &params, RequestOptions::default())
+            .await
     }
 
     pub async fn product_variant(
         &self,
         params: ShopAppProductVariantParams,
     ) -> Result<ApiResponse, Error> {
-        self.inner.call("shop-app-product-variant", &params, RequestOptions::default()).await
+        self.inner
+            .call(
+                "shop-app-product-variant",
+                &params,
+                RequestOptions::default(),
+            )
+            .await
     }
 
     pub async fn product_variants(
         &self,
         params: ShopAppProductVariantsParams,
     ) -> Result<ApiResponse, Error> {
-        self.inner.call("shop-app-product-variants", &params, RequestOptions::default()).await
+        self.inner
+            .call(
+                "shop-app-product-variants",
+                &params,
+                RequestOptions::default(),
+            )
+            .await
     }
 
     pub async fn search(&self, params: ShopAppSearchParams) -> Result<ApiResponse, Error> {
-        self.inner.call("shop-app-search", &params, RequestOptions::default()).await
+        self.inner
+            .call("shop-app-search", &params, RequestOptions::default())
+            .await
     }
 
     pub async fn shop(&self, params: ShopAppShopParams) -> Result<ApiResponse, Error> {
-        self.inner.call("shop-app-shop", &params, RequestOptions::default()).await
+        self.inner
+            .call("shop-app-shop", &params, RequestOptions::default())
+            .await
     }
 
     pub async fn collection_products(
         &self,
         params: ShopAppCollectionProductsParams,
     ) -> Result<ApiResponse, Error> {
-        self.inner.call("shop-app-collection-products", &params, RequestOptions::default()).await
+        self.inner
+            .call(
+                "shop-app-collection-products",
+                &params,
+                RequestOptions::default(),
+            )
+            .await
     }
 
     pub async fn shop_locations(
         &self,
         params: ShopAppShopLocationsParams,
     ) -> Result<ApiResponse, Error> {
-        self.inner.call("shop-app-shop-locations", &params, RequestOptions::default()).await
+        self.inner
+            .call(
+                "shop-app-shop-locations",
+                &params,
+                RequestOptions::default(),
+            )
+            .await
     }
 
     pub async fn shop_products(
         &self,
         params: ShopAppShopProductsParams,
     ) -> Result<ApiResponse, Error> {
-        self.inner.call("shop-app-shop-products", &params, RequestOptions::default()).await
+        self.inner
+            .call("shop-app-shop-products", &params, RequestOptions::default())
+            .await
     }
 
     pub async fn shop_reviews(
         &self,
         params: ShopAppShopReviewsParams,
     ) -> Result<ApiResponse, Error> {
-        self.inner.call("shop-app-shop-reviews", &params, RequestOptions::default()).await
+        self.inner
+            .call("shop-app-shop-reviews", &params, RequestOptions::default())
+            .await
     }
 
     pub async fn shop_typeahead(
         &self,
         params: ShopAppShopTypeaheadParams,
     ) -> Result<ApiResponse, Error> {
-        self.inner.call("shop-app-shop-typeahead", &params, RequestOptions::default()).await
+        self.inner
+            .call(
+                "shop-app-shop-typeahead",
+                &params,
+                RequestOptions::default(),
+            )
+            .await
     }
 
     pub async fn suggestions(
         &self,
         params: ShopAppSuggestionsParams,
     ) -> Result<ApiResponse, Error> {
-        self.inner.call("shop-app-suggestions", &params, RequestOptions::default()).await
+        self.inner
+            .call("shop-app-suggestions", &params, RequestOptions::default())
+            .await
     }
-
 }
