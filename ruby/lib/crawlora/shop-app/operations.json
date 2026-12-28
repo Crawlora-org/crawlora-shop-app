@@ -1,0 +1,833 @@
+{
+  "platform": "shop-app",
+  "operationCount": 16,
+  "operationIds": [
+    "shop-app-analysis",
+    "shop-app-categories",
+    "shop-app-collection-products",
+    "shop-app-product",
+    "shop-app-product-related",
+    "shop-app-product-reviews",
+    "shop-app-product-shop",
+    "shop-app-product-variant",
+    "shop-app-product-variants",
+    "shop-app-search",
+    "shop-app-shop",
+    "shop-app-shop-locations",
+    "shop-app-shop-products",
+    "shop-app-shop-reviews",
+    "shop-app-shop-typeahead",
+    "shop-app-suggestions"
+  ],
+  "methods": {
+    "analysis": "shop-app-analysis",
+    "categories": "shop-app-categories",
+    "product": "shop-app-product",
+    "product_related": "shop-app-product-related",
+    "product_reviews": "shop-app-product-reviews",
+    "product_shop": "shop-app-product-shop",
+    "product_variant": "shop-app-product-variant",
+    "product_variants": "shop-app-product-variants",
+    "search": "shop-app-search",
+    "shop": "shop-app-shop",
+    "collection_products": "shop-app-collection-products",
+    "shop_locations": "shop-app-shop-locations",
+    "shop_products": "shop-app-shop-products",
+    "shop_reviews": "shop-app-shop-reviews",
+    "shop_typeahead": "shop-app-shop-typeahead",
+    "suggestions": "shop-app-suggestions"
+  },
+  "operations": {
+    "shop-app-analysis": {
+      "id": "shop-app-analysis",
+      "method": "GET",
+      "path": "/shop-app/analysis",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "query",
+          "in": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "limit",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "in_stock",
+          "in": "query",
+          "type": "boolean"
+        },
+        {
+          "name": "on_sale",
+          "in": "query",
+          "type": "boolean"
+        },
+        {
+          "name": "deep_search",
+          "in": "query",
+          "type": "boolean"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Search query",
+          "in": "query",
+          "name": "query",
+          "required": true,
+          "type": "string",
+          "x-example": "sneakers"
+        },
+        {
+          "description": "Maximum products to analyze, defaults to 20 and supports up to 50",
+          "in": "query",
+          "name": "limit",
+          "type": "integer",
+          "x-example": 20
+        },
+        {
+          "default": true,
+          "description": "Request in-stock products",
+          "in": "query",
+          "name": "in_stock",
+          "type": "boolean",
+          "x-example": true
+        },
+        {
+          "default": false,
+          "description": "Request sale products",
+          "in": "query",
+          "name": "on_sale",
+          "type": "boolean",
+          "x-example": false
+        },
+        {
+          "default": false,
+          "description": "Accepted for compatibility; Shop.app no longer offers a separate deep search mode, so results are unchanged",
+          "in": "query",
+          "name": "deep_search",
+          "type": "boolean",
+          "x-example": false
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "shop-app-categories": {
+      "id": "shop-app-categories",
+      "method": "GET",
+      "path": "/shop-app/categories",
+      "pathParams": [],
+      "queryParams": [],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "shop-app-product": {
+      "id": "shop-app-product",
+      "method": "GET",
+      "path": "/shop-app/products/{id}",
+      "pathParams": [
+        "id"
+      ],
+      "queryParams": [
+        {
+          "name": "variant_id",
+          "in": "query",
+          "type": "string"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Product id",
+          "in": "path",
+          "name": "id",
+          "required": true,
+          "type": "string",
+          "x-example": "4596217053229"
+        },
+        {
+          "description": "Variant id",
+          "in": "query",
+          "name": "variant_id",
+          "type": "string",
+          "x-example": "34761278160941"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "shop-app-product-related": {
+      "id": "shop-app-product-related",
+      "method": "GET",
+      "path": "/shop-app/products/{id}/related",
+      "pathParams": [
+        "id"
+      ],
+      "queryParams": [
+        {
+          "name": "limit",
+          "in": "query",
+          "type": "integer"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Product id",
+          "in": "path",
+          "name": "id",
+          "required": true,
+          "type": "string",
+          "x-example": "4596217053229"
+        },
+        {
+          "description": "Maximum products, defaults to 20 and supports up to 50",
+          "in": "query",
+          "name": "limit",
+          "type": "integer",
+          "x-example": 20
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "shop-app-product-reviews": {
+      "id": "shop-app-product-reviews",
+      "method": "GET",
+      "path": "/shop-app/products/{id}/reviews",
+      "pathParams": [
+        "id"
+      ],
+      "queryParams": [
+        {
+          "name": "limit",
+          "in": "query",
+          "type": "integer"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Product id",
+          "in": "path",
+          "name": "id",
+          "required": true,
+          "type": "string",
+          "x-example": "4596217053229"
+        },
+        {
+          "description": "Maximum reviews, defaults to 20 and supports up to 50",
+          "in": "query",
+          "name": "limit",
+          "type": "integer",
+          "x-example": 20
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "shop-app-product-shop": {
+      "id": "shop-app-product-shop",
+      "method": "GET",
+      "path": "/shop-app/products/{id}/shop",
+      "pathParams": [
+        "id"
+      ],
+      "queryParams": [],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Product id",
+          "in": "path",
+          "name": "id",
+          "required": true,
+          "type": "string",
+          "x-example": "4596217053229"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "shop-app-product-variant": {
+      "id": "shop-app-product-variant",
+      "method": "GET",
+      "path": "/shop-app/products/{id}/variant",
+      "pathParams": [
+        "id"
+      ],
+      "queryParams": [
+        {
+          "name": "selected_options",
+          "in": "query",
+          "type": "string"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Product id",
+          "in": "path",
+          "name": "id",
+          "required": true,
+          "type": "string",
+          "x-example": "4596217053229"
+        },
+        {
+          "description": "Selected options JSON object",
+          "in": "query",
+          "name": "selected_options",
+          "type": "string",
+          "x-example": "{\"Colour\":\"Black\",\"Size\":\"7\",\"Width\":\"6E\"}"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "shop-app-product-variants": {
+      "id": "shop-app-product-variants",
+      "method": "GET",
+      "path": "/shop-app/products/{id}/variants",
+      "pathParams": [
+        "id"
+      ],
+      "queryParams": [
+        {
+          "name": "selected_options",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "limit",
+          "in": "query",
+          "type": "integer"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Product id",
+          "in": "path",
+          "name": "id",
+          "required": true,
+          "type": "string",
+          "x-example": "4596217053229"
+        },
+        {
+          "description": "Selected options JSON object",
+          "in": "query",
+          "name": "selected_options",
+          "type": "string",
+          "x-example": "{\"Size\":\"7\"}"
+        },
+        {
+          "description": "Maximum variants, defaults to 50 and supports up to 100",
+          "in": "query",
+          "name": "limit",
+          "type": "integer",
+          "x-example": 50
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "shop-app-search": {
+      "id": "shop-app-search",
+      "method": "GET",
+      "path": "/shop-app/search",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "query",
+          "in": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "limit",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "in_stock",
+          "in": "query",
+          "type": "boolean"
+        },
+        {
+          "name": "on_sale",
+          "in": "query",
+          "type": "boolean"
+        },
+        {
+          "name": "deep_search",
+          "in": "query",
+          "type": "boolean"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Search query",
+          "in": "query",
+          "name": "query",
+          "required": true,
+          "type": "string",
+          "x-example": "sneakers"
+        },
+        {
+          "description": "Maximum products, defaults to 20 and supports up to 50",
+          "in": "query",
+          "name": "limit",
+          "type": "integer",
+          "x-example": 20
+        },
+        {
+          "default": true,
+          "description": "Request in-stock products",
+          "in": "query",
+          "name": "in_stock",
+          "type": "boolean",
+          "x-example": true
+        },
+        {
+          "default": false,
+          "description": "Request sale products",
+          "in": "query",
+          "name": "on_sale",
+          "type": "boolean",
+          "x-example": false
+        },
+        {
+          "default": false,
+          "description": "Accepted for compatibility; Shop.app no longer offers a separate deep search mode, so results are unchanged",
+          "in": "query",
+          "name": "deep_search",
+          "type": "boolean",
+          "x-example": false
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "shop-app-shop": {
+      "id": "shop-app-shop",
+      "method": "GET",
+      "path": "/shop-app/shops/{handle}",
+      "pathParams": [
+        "handle"
+      ],
+      "queryParams": [],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Shop handle",
+          "in": "path",
+          "name": "handle",
+          "required": true,
+          "type": "string",
+          "x-example": "marcnolan"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "shop-app-collection-products": {
+      "id": "shop-app-collection-products",
+      "method": "GET",
+      "path": "/shop-app/shops/{handle}/collections/{collection_id}/products",
+      "pathParams": [
+        "handle",
+        "collection_id"
+      ],
+      "queryParams": [
+        {
+          "name": "limit",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "sort_by",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "MOST_SALES",
+            "PRICE_LOW_TO_HIGH",
+            "PRICE_HIGH_TO_LOW",
+            "RELEVANCE"
+          ]
+        },
+        {
+          "name": "in_stock",
+          "in": "query",
+          "type": "boolean"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Shop handle",
+          "in": "path",
+          "name": "handle",
+          "required": true,
+          "type": "string",
+          "x-example": "marcnolan"
+        },
+        {
+          "description": "Collection id",
+          "in": "path",
+          "name": "collection_id",
+          "required": true,
+          "type": "string",
+          "x-example": "292518002767"
+        },
+        {
+          "description": "Maximum products, defaults to 30 and supports up to 60",
+          "in": "query",
+          "name": "limit",
+          "type": "integer",
+          "x-example": 30
+        },
+        {
+          "default": "MOST_SALES",
+          "description": "Sort mode",
+          "enum": [
+            "MOST_SALES",
+            "PRICE_LOW_TO_HIGH",
+            "PRICE_HIGH_TO_LOW",
+            "RELEVANCE"
+          ],
+          "in": "query",
+          "name": "sort_by",
+          "type": "string",
+          "x-example": "MOST_SALES"
+        },
+        {
+          "default": true,
+          "description": "Request in-stock products",
+          "in": "query",
+          "name": "in_stock",
+          "type": "boolean",
+          "x-example": true
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "shop-app-shop-locations": {
+      "id": "shop-app-shop-locations",
+      "method": "GET",
+      "path": "/shop-app/shops/{handle}/locations",
+      "pathParams": [
+        "handle"
+      ],
+      "queryParams": [
+        {
+          "name": "limit",
+          "in": "query",
+          "type": "integer"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Shop handle",
+          "in": "path",
+          "name": "handle",
+          "required": true,
+          "type": "string",
+          "x-example": "marcnolan"
+        },
+        {
+          "description": "Maximum locations, defaults to 10 and supports up to 50",
+          "in": "query",
+          "name": "limit",
+          "type": "integer",
+          "x-example": 10
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "shop-app-shop-products": {
+      "id": "shop-app-shop-products",
+      "method": "GET",
+      "path": "/shop-app/shops/{handle}/products",
+      "pathParams": [
+        "handle"
+      ],
+      "queryParams": [
+        {
+          "name": "limit",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "sort_by",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "MOST_SALES",
+            "PRICE_LOW_TO_HIGH",
+            "PRICE_HIGH_TO_LOW",
+            "RELEVANCE"
+          ]
+        },
+        {
+          "name": "in_stock",
+          "in": "query",
+          "type": "boolean"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Shop handle",
+          "in": "path",
+          "name": "handle",
+          "required": true,
+          "type": "string",
+          "x-example": "marcnolan"
+        },
+        {
+          "description": "Maximum products, defaults to 30 and supports up to 60",
+          "in": "query",
+          "name": "limit",
+          "type": "integer",
+          "x-example": 30
+        },
+        {
+          "default": "MOST_SALES",
+          "description": "Sort mode",
+          "enum": [
+            "MOST_SALES",
+            "PRICE_LOW_TO_HIGH",
+            "PRICE_HIGH_TO_LOW",
+            "RELEVANCE"
+          ],
+          "in": "query",
+          "name": "sort_by",
+          "type": "string",
+          "x-example": "MOST_SALES"
+        },
+        {
+          "default": true,
+          "description": "Request in-stock products",
+          "in": "query",
+          "name": "in_stock",
+          "type": "boolean",
+          "x-example": true
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "shop-app-shop-reviews": {
+      "id": "shop-app-shop-reviews",
+      "method": "GET",
+      "path": "/shop-app/shops/{handle}/reviews",
+      "pathParams": [
+        "handle"
+      ],
+      "queryParams": [
+        {
+          "name": "limit",
+          "in": "query",
+          "type": "integer"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Shop handle",
+          "in": "path",
+          "name": "handle",
+          "required": true,
+          "type": "string",
+          "x-example": "marcnolan"
+        },
+        {
+          "description": "Maximum reviews, defaults to 20 and supports up to 50",
+          "in": "query",
+          "name": "limit",
+          "type": "integer",
+          "x-example": 20
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "shop-app-shop-typeahead": {
+      "id": "shop-app-shop-typeahead",
+      "method": "GET",
+      "path": "/shop-app/shops/{handle}/typeahead",
+      "pathParams": [
+        "handle"
+      ],
+      "queryParams": [
+        {
+          "name": "query",
+          "in": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "limit",
+          "in": "query",
+          "type": "integer"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Shop handle",
+          "in": "path",
+          "name": "handle",
+          "required": true,
+          "type": "string",
+          "x-example": "marcnolan"
+        },
+        {
+          "description": "Typeahead query",
+          "in": "query",
+          "name": "query",
+          "required": true,
+          "type": "string",
+          "x-example": "loafer"
+        },
+        {
+          "description": "Maximum suggestions, defaults to 20 and supports up to 20",
+          "in": "query",
+          "name": "limit",
+          "type": "integer",
+          "x-example": 20
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "shop-app-suggestions": {
+      "id": "shop-app-suggestions",
+      "method": "GET",
+      "path": "/shop-app/suggestions",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "query",
+          "in": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "limit",
+          "in": "query",
+          "type": "integer"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Search query",
+          "in": "query",
+          "name": "query",
+          "required": true,
+          "type": "string",
+          "x-example": "sneakers"
+        },
+        {
+          "description": "Maximum suggestions, defaults to 10 and supports up to 20",
+          "in": "query",
+          "name": "limit",
+          "type": "integer",
+          "x-example": 10
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    }
+  }
+}

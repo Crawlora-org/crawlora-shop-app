@@ -1,0 +1,2741 @@
+{
+  "basePath": "/api/v1",
+  "definitions": {
+    "app.Response": {
+      "description": "The Response struct is used for wrapping the API response with a code, message, and data.",
+      "properties": {
+        "code": {
+          "description": "Code is the HTTP status code or a custom code used to indicate the result of the request\n@example 200",
+          "type": "integer"
+        },
+        "data": {
+          "description": "Data is the response data (can be any object or null)\n@example {\"id\": 1, \"name\": \"John Doe\"}"
+        },
+        "msg": {
+          "description": "Msg is the message that describes the result of the request\n@example \"Request successful\""
+        }
+      },
+      "type": "object"
+    },
+    "shopapp.AnalysisResponse": {
+      "properties": {
+        "currencies": {
+          "description": "Currency codes found among the sampled products.",
+          "example": [
+            "USD",
+            "GBP"
+          ],
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "discounts": {
+          "allOf": [
+            {
+              "$ref": "#/definitions/shopapp.DiscountSummary"
+            }
+          ],
+          "description": "Discount percentages across sampled products that are on sale and have an original price."
+        },
+        "groups_count": {
+          "description": "Number of product groups Shop.app returned with the results.",
+          "example": 5,
+          "type": "integer"
+        },
+        "prices_by_currency": {
+          "description": "Price summary for each currency found among the sampled products.",
+          "items": {
+            "$ref": "#/definitions/shopapp.CurrencyPriceSummary"
+          },
+          "type": "array"
+        },
+        "products_count": {
+          "description": "Number of products sampled.",
+          "example": 20,
+          "type": "integer"
+        },
+        "query": {
+          "description": "Search query that was analyzed.",
+          "example": "sneakers",
+          "type": "string"
+        },
+        "sale_count": {
+          "description": "Number of sampled products that are on sale.",
+          "example": 6,
+          "type": "integer"
+        },
+        "sampled_product_ids": {
+          "description": "Product IDs of the first sampled products, up to 10.",
+          "example": [
+            "8075903107261",
+            "7093164834901"
+          ],
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "shops_count": {
+          "description": "Number of distinct shops among the sampled products.",
+          "example": 8,
+          "type": "integer"
+        },
+        "top_shops": {
+          "description": "Up to five shops with the most sampled products.",
+          "items": {
+            "$ref": "#/definitions/shopapp.ShopSummary"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "shopapp.CategoriesResponse": {
+      "properties": {
+        "categories": {
+          "description": "Product categories listed on Shop.app, each with its subcategories.",
+          "items": {
+            "$ref": "#/definitions/shopapp.CategoryItem"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "shopapp.CategoryItem": {
+      "properties": {
+        "children": {
+          "description": "Subcategories of this category.",
+          "items": {
+            "$ref": "#/definitions/shopapp.CategoryItem"
+          },
+          "type": "array"
+        },
+        "gid": {
+          "description": "Shopify global ID of the category.",
+          "example": "gid://shopify/ProductCategory/1?version=13",
+          "type": "string"
+        },
+        "has_children": {
+          "description": "`true` when the category has subcategories.",
+          "type": "boolean"
+        },
+        "id": {
+          "description": "Numeric category ID taken from the Shopify global ID.",
+          "example": "1",
+          "type": "string"
+        },
+        "image": {
+          "description": "URL of the category image.",
+          "type": "string"
+        },
+        "name": {
+          "description": "Category name, for example `Women`.",
+          "example": "Women",
+          "type": "string"
+        },
+        "path": {
+          "description": "Categories on the path from the top level down to this category.",
+          "items": {
+            "$ref": "#/definitions/shopapp.CategoryPath"
+          },
+          "type": "array"
+        },
+        "slug": {
+          "description": "URL-friendly form of the category name.",
+          "example": "women",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "shopapp.CategoryPath": {
+      "properties": {
+        "gid": {
+          "description": "Shopify global ID of the category on the path.",
+          "example": "gid://shopify/ProductCategory/1?version=13",
+          "type": "string"
+        },
+        "id": {
+          "description": "Numeric ID of the category on the path.",
+          "example": "1",
+          "type": "string"
+        },
+        "name": {
+          "description": "Name of the category on the path.",
+          "example": "Women",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "shopapp.CurrencyPriceSummary": {
+      "properties": {
+        "average": {
+          "description": "Average price in this currency, rounded to two decimals.",
+          "example": 72.42,
+          "type": "number"
+        },
+        "count": {
+          "description": "Number of sampled products priced in this currency.",
+          "example": 12,
+          "type": "integer"
+        },
+        "currency": {
+          "description": "Currency code of the prices.",
+          "example": "USD",
+          "type": "string"
+        },
+        "max": {
+          "description": "Highest price in this currency.",
+          "example": 149.99,
+          "type": "number"
+        },
+        "min": {
+          "description": "Lowest price in this currency.",
+          "example": 35.9,
+          "type": "number"
+        }
+      },
+      "type": "object"
+    },
+    "shopapp.DiscountSummary": {
+      "properties": {
+        "average_percent": {
+          "description": "Average discount across on-sale products, as a percentage of the original price.",
+          "example": 24.6,
+          "type": "number"
+        },
+        "max_percent": {
+          "description": "Largest discount among on-sale products, as a percentage of the original price.",
+          "example": 60,
+          "type": "number"
+        },
+        "min_percent": {
+          "description": "Smallest discount among on-sale products, as a percentage of the original price.",
+          "example": 10,
+          "type": "number"
+        }
+      },
+      "type": "object"
+    },
+    "shopapp.ImageItem": {
+      "properties": {
+        "alt": {
+          "description": "Alt text of the image.",
+          "example": "Product image",
+          "type": "string"
+        },
+        "url": {
+          "description": "URL of the image.",
+          "example": "https://cdn.shopify.com/example.jpg",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "shopapp.LocationAddress": {
+      "properties": {
+        "address1": {
+          "description": "First line of the street address.",
+          "example": "175b Mott Street",
+          "type": "string"
+        },
+        "address2": {
+          "description": "Second line of the street address.",
+          "type": "string"
+        },
+        "city": {
+          "description": "City of the address.",
+          "example": "New York",
+          "type": "string"
+        },
+        "country": {
+          "description": "Country of the address, for example `US`.",
+          "example": "US",
+          "type": "string"
+        },
+        "postal_code": {
+          "description": "Postal code of the address.",
+          "example": "10012",
+          "type": "string"
+        },
+        "zone_code": {
+          "description": "State or region code of the address, for example `NY`.",
+          "example": "NY",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "shopapp.OptionGroup": {
+      "properties": {
+        "name": {
+          "description": "Option name, for example `Size`.",
+          "example": "Size",
+          "type": "string"
+        },
+        "values": {
+          "description": "Values available for the option.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "shopapp.ProductDetail": {
+      "properties": {
+        "available": {
+          "description": "`true` when the selected variant is available for sale.",
+          "type": "boolean"
+        },
+        "currency": {
+          "description": "Currency code of `price` and `original_price`.",
+          "example": "HKD",
+          "type": "string"
+        },
+        "description": {
+          "description": "Product description text.",
+          "type": "string"
+        },
+        "external_url": {
+          "description": "URL of the product on the seller's own online store.",
+          "type": "string"
+        },
+        "id": {
+          "description": "Shop.app product ID.",
+          "example": "4596217053229",
+          "type": "string"
+        },
+        "images": {
+          "description": "Images of the product.",
+          "items": {
+            "$ref": "#/definitions/shopapp.ImageItem"
+          },
+          "type": "array"
+        },
+        "option_groups": {
+          "description": "Option choices of the product, such as size or colour, with their values.",
+          "items": {
+            "$ref": "#/definitions/shopapp.OptionGroup"
+          },
+          "type": "array"
+        },
+        "original_price": {
+          "description": "Price before the discount, in `currency`.",
+          "example": 1166,
+          "type": "number"
+        },
+        "price": {
+          "description": "Current price of the selected variant, in `currency`.",
+          "example": 1076,
+          "type": "number"
+        },
+        "rating": {
+          "description": "Average shopper rating of the product.",
+          "example": 4.4,
+          "type": "number"
+        },
+        "related_products": {
+          "description": "Products Shop.app shows as related to this one.",
+          "items": {
+            "$ref": "#/definitions/shopapp.ProductItem"
+          },
+          "type": "array"
+        },
+        "reviews": {
+          "description": "Shopper reviews shown on the product page.",
+          "items": {
+            "$ref": "#/definitions/shopapp.ReviewItem"
+          },
+          "type": "array"
+        },
+        "reviews_count": {
+          "description": "Number of shopper reviews of the product.",
+          "example": 22,
+          "type": "integer"
+        },
+        "shop_handle": {
+          "description": "Shop.app handle of the shop selling the product.",
+          "example": "n1r478fp0h",
+          "type": "string"
+        },
+        "shop_id": {
+          "description": "Shop.app ID of the shop selling the product.",
+          "type": "string"
+        },
+        "shop_name": {
+          "description": "Name of the shop selling the product.",
+          "example": "Wide Fit Shoes UK",
+          "type": "string"
+        },
+        "slug": {
+          "description": "URL slug of the product.",
+          "example": "mens-wide-fit-new-balance-624v5-black-trainers-abzorb",
+          "type": "string"
+        },
+        "title": {
+          "description": "Product title as shown on the product page.",
+          "example": "Mens Wide Fit New Balance 624V5 Black Trainers ABZORB",
+          "type": "string"
+        },
+        "url": {
+          "description": "Shop.app page URL of the product.",
+          "type": "string"
+        },
+        "variant_id": {
+          "description": "ID of the selected variant.",
+          "example": "34761278160941",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "shopapp.ProductDetailResponse": {
+      "properties": {
+        "product": {
+          "allOf": [
+            {
+              "$ref": "#/definitions/shopapp.ProductDetail"
+            }
+          ],
+          "description": "Details of the product."
+        }
+      },
+      "type": "object"
+    },
+    "shopapp.ProductItem": {
+      "properties": {
+        "currency": {
+          "description": "Currency code of `price` and `original_price`.",
+          "example": "USD",
+          "type": "string"
+        },
+        "group_query": {
+          "description": "Search query of the product group this item belongs to.",
+          "example": "kids' athletic sneakers",
+          "type": "string"
+        },
+        "group_title": {
+          "description": "Title of the product group this item belongs to.",
+          "example": "kids' athletic sneakers",
+          "type": "string"
+        },
+        "id": {
+          "description": "Shop.app product ID.",
+          "example": "8075903107261",
+          "type": "string"
+        },
+        "image": {
+          "description": "URL of the product's first image.",
+          "example": "https://cdn.shopify.com/s/files/1/1145/5784/files/example.jpg",
+          "type": "string"
+        },
+        "image_alt": {
+          "description": "Alt text of the product's first image.",
+          "example": "Black sneaker side view",
+          "type": "string"
+        },
+        "on_sale": {
+          "description": "`true` when the original price is higher than the current price.",
+          "type": "boolean"
+        },
+        "original_price": {
+          "description": "Price before the discount, in `currency`.",
+          "example": 120,
+          "type": "number"
+        },
+        "position": {
+          "description": "Position of the product in the results, starting at 1.",
+          "example": 1,
+          "type": "integer"
+        },
+        "price": {
+          "description": "Current price of the product, in `currency`.",
+          "example": 100,
+          "type": "number"
+        },
+        "shop_id": {
+          "description": "Shop.app ID of the shop selling the product.",
+          "example": "62696",
+          "type": "string"
+        },
+        "shop_name": {
+          "description": "Name of the shop selling the product.",
+          "example": "BILLY Footwear",
+          "type": "string"
+        },
+        "title": {
+          "description": "Product title as shown on the Shop.app card.",
+          "example": "Black/Black/Gum BILLY Sport Inclusion DZ1",
+          "type": "string"
+        },
+        "url": {
+          "description": "Link to the product page.",
+          "example": "https://billyfootwear.com/products/black-black-gum-billy-sport-inclusion-dz1-zipper-shoes?utm_source=shop_app",
+          "type": "string"
+        },
+        "variant_id": {
+          "description": "ID of the product variant shown on the card.",
+          "example": "46242960965821",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "shopapp.ProductShopResponse": {
+      "properties": {
+        "product_id": {
+          "description": "Shop.app ID of the product.",
+          "example": "4596217053229",
+          "type": "string"
+        },
+        "shop": {
+          "allOf": [
+            {
+              "$ref": "#/definitions/shopapp.ShopDetail"
+            }
+          ],
+          "description": "Shop that sells the product."
+        }
+      },
+      "type": "object"
+    },
+    "shopapp.ProductVariantResponse": {
+      "properties": {
+        "product_id": {
+          "description": "Shop.app ID of the product.",
+          "example": "4596217053229",
+          "type": "string"
+        },
+        "variant": {
+          "allOf": [
+            {
+              "$ref": "#/definitions/shopapp.VariantItem"
+            }
+          ],
+          "description": "Variant that matches the selected options."
+        }
+      },
+      "type": "object"
+    },
+    "shopapp.RelatedResponse": {
+      "properties": {
+        "limit": {
+          "description": "Maximum number of related products requested.",
+          "example": 20,
+          "type": "integer"
+        },
+        "product_id": {
+          "description": "Shop.app ID of the product the results relate to.",
+          "example": "4596217053229",
+          "type": "string"
+        },
+        "products": {
+          "description": "Products related to the requested product.",
+          "items": {
+            "$ref": "#/definitions/shopapp.ProductItem"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "shopapp.ReviewItem": {
+      "properties": {
+        "author": {
+          "description": "Name of the reviewer.",
+          "example": "Donal",
+          "type": "string"
+        },
+        "body": {
+          "description": "Text of the review.",
+          "example": "Perfect fit.",
+          "type": "string"
+        },
+        "date": {
+          "description": "Date of the review, either an ISO 8601 timestamp such as `2026-01-01T00:00:00Z` or text such as `December 6, 2025`.",
+          "example": "December 6, 2025",
+          "type": "string"
+        },
+        "helpful_count": {
+          "description": "Number of shoppers who found the review helpful.",
+          "type": "integer"
+        },
+        "id": {
+          "description": "Shop.app review ID.",
+          "type": "string"
+        },
+        "product": {
+          "allOf": [
+            {
+              "$ref": "#/definitions/shopapp.ReviewProduct"
+            }
+          ],
+          "description": "Product the review is for."
+        },
+        "rating": {
+          "description": "Rating the reviewer gave.",
+          "example": 5,
+          "type": "number"
+        },
+        "title": {
+          "description": "Headline of the review.",
+          "type": "string"
+        },
+        "variant_label": {
+          "description": "Label of the product variant that was reviewed, for example `Black / 12.5 / 4E`.",
+          "example": "Black / 12.5 / 4E",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "shopapp.ReviewProduct": {
+      "properties": {
+        "id": {
+          "description": "Shop.app ID of the reviewed product.",
+          "example": "8114373328975",
+          "type": "string"
+        },
+        "image": {
+          "description": "URL of the product image.",
+          "type": "string"
+        },
+        "image_alt": {
+          "description": "Alt text of the product image.",
+          "type": "string"
+        },
+        "slug": {
+          "description": "URL slug of the reviewed product.",
+          "example": "solana-brown-woven-leather-backstrap-clogs",
+          "type": "string"
+        },
+        "title": {
+          "description": "Title of the reviewed product.",
+          "example": "Solana Brown Woven Leather Backstrap Clogs",
+          "type": "string"
+        },
+        "url": {
+          "description": "Shop.app page URL of the reviewed product.",
+          "type": "string"
+        },
+        "variant": {
+          "description": "Variant of the product that was reviewed, for example `7 / Brown Woven / Leather`.",
+          "example": "7 / Brown Woven / Leather",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "shopapp.ReviewsResponse": {
+      "properties": {
+        "limit": {
+          "description": "Maximum number of reviews requested.",
+          "example": 20,
+          "type": "integer"
+        },
+        "product_id": {
+          "description": "Shop.app ID of the reviewed product.",
+          "example": "4596217053229",
+          "type": "string"
+        },
+        "reviews": {
+          "description": "Shopper reviews of the product.",
+          "items": {
+            "$ref": "#/definitions/shopapp.ReviewItem"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "shopapp.SearchGroup": {
+      "properties": {
+        "product_ids": {
+          "description": "IDs of the products in the group.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "products_seen": {
+          "description": "Number of products seen in the group.",
+          "example": 4,
+          "type": "integer"
+        },
+        "query": {
+          "description": "Search query that defines the group.",
+          "example": "men's running sneakers",
+          "type": "string"
+        },
+        "title": {
+          "description": "Group heading, for example `men's running sneakers`.",
+          "example": "men's running sneakers",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "shopapp.SearchResponse": {
+      "properties": {
+        "groups": {
+          "description": "Groups of related products. Returned only when Shop.app supplies them.",
+          "items": {
+            "$ref": "#/definitions/shopapp.SearchGroup"
+          },
+          "type": "array"
+        },
+        "limit": {
+          "description": "Maximum number of products requested.",
+          "example": 20,
+          "type": "integer"
+        },
+        "products": {
+          "description": "Products matching the query, in Shop.app ranking order.",
+          "items": {
+            "$ref": "#/definitions/shopapp.ProductItem"
+          },
+          "type": "array"
+        },
+        "query": {
+          "description": "Search query that was run.",
+          "example": "sneakers",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "shopapp.ShopCollection": {
+      "properties": {
+        "id": {
+          "description": "Shop.app collection ID.",
+          "example": "292518002767",
+          "type": "string"
+        },
+        "slug": {
+          "description": "URL slug of the collection.",
+          "example": "mens-dress-shoes",
+          "type": "string"
+        },
+        "title": {
+          "description": "Collection title, for example `Mens Dress Shoes`.",
+          "example": "Mens Dress Shoes",
+          "type": "string"
+        },
+        "url": {
+          "description": "Shop.app page URL of the collection.",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "shopapp.ShopDetail": {
+      "properties": {
+        "banner": {
+          "description": "URL of the shop's banner image.",
+          "type": "string"
+        },
+        "collections": {
+          "description": "Collections found on the shop's page.",
+          "items": {
+            "$ref": "#/definitions/shopapp.ShopCollection"
+          },
+          "type": "array"
+        },
+        "description": {
+          "description": "Description of the shop.",
+          "type": "string"
+        },
+        "handle": {
+          "description": "Shop.app handle of the shop, as used in its page URL.",
+          "example": "marcnolan",
+          "type": "string"
+        },
+        "id": {
+          "description": "Shop.app shop ID.",
+          "example": "186720",
+          "type": "string"
+        },
+        "logo": {
+          "description": "URL of the shop's logo.",
+          "type": "string"
+        },
+        "name": {
+          "description": "Name of the shop.",
+          "example": "Marc Nolan",
+          "type": "string"
+        },
+        "rating": {
+          "description": "Average shopper rating of the shop.",
+          "example": 4.7,
+          "type": "number"
+        },
+        "reviews_count": {
+          "description": "Number of shopper ratings or reviews of the shop.",
+          "example": 19699,
+          "type": "integer"
+        },
+        "shopify_id": {
+          "description": "Shopify ID of the shop.",
+          "type": "string"
+        },
+        "storefront": {
+          "description": "URL of the shop's own website.",
+          "type": "string"
+        },
+        "url": {
+          "description": "Shop.app page URL of the shop.",
+          "type": "string"
+        },
+        "uuid": {
+          "description": "UUID of the shop.",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "shopapp.ShopLocationItem": {
+      "properties": {
+        "address": {
+          "allOf": [
+            {
+              "$ref": "#/definitions/shopapp.LocationAddress"
+            }
+          ],
+          "description": "Street address of the location."
+        },
+        "id": {
+          "description": "Shopify location ID, for example `gid://shopify/Location/78620459087`.",
+          "example": "gid://shopify/Location/78620459087",
+          "type": "string"
+        },
+        "latitude": {
+          "description": "Latitude of the location, in degrees.",
+          "example": 40.7205232,
+          "type": "number"
+        },
+        "longitude": {
+          "description": "Longitude of the location, in degrees.",
+          "example": -73.9961032,
+          "type": "number"
+        },
+        "name": {
+          "description": "Name of the location, for example `NYC`.",
+          "example": "NYC",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "shopapp.ShopLocationsResponse": {
+      "properties": {
+        "limit": {
+          "description": "Maximum number of locations requested.",
+          "example": 10,
+          "type": "integer"
+        },
+        "locations": {
+          "description": "Retail locations of the shop.",
+          "items": {
+            "$ref": "#/definitions/shopapp.ShopLocationItem"
+          },
+          "type": "array"
+        },
+        "next_cursor": {
+          "description": "Cursor Shop.app returns for the next page of locations.",
+          "type": "string"
+        },
+        "shop_handle": {
+          "description": "Shop.app handle of the shop.",
+          "example": "marcnolan",
+          "type": "string"
+        },
+        "shop_id": {
+          "description": "Shop.app ID of the shop.",
+          "example": "186720",
+          "type": "string"
+        },
+        "total_count": {
+          "description": "Total number of locations the shop has.",
+          "example": 2,
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "shopapp.ShopProductsResponse": {
+      "properties": {
+        "collection": {
+          "allOf": [
+            {
+              "$ref": "#/definitions/shopapp.ShopCollection"
+            }
+          ],
+          "description": "Collection the products were filtered by."
+        },
+        "collection_id": {
+          "description": "ID of the collection the products were filtered by.",
+          "example": "292518002767",
+          "type": "string"
+        },
+        "limit": {
+          "description": "Maximum number of products requested.",
+          "example": 30,
+          "type": "integer"
+        },
+        "next_cursor": {
+          "description": "Cursor Shop.app returns for the next page of products.",
+          "type": "string"
+        },
+        "products": {
+          "description": "Products of the shop.",
+          "items": {
+            "$ref": "#/definitions/shopapp.ProductItem"
+          },
+          "type": "array"
+        },
+        "shop_handle": {
+          "description": "Shop.app handle of the shop.",
+          "example": "marcnolan",
+          "type": "string"
+        },
+        "sort_by": {
+          "description": "Sort order applied: `MOST_SALES`, `PRICE_LOW_TO_HIGH`, `PRICE_HIGH_TO_LOW` or `RELEVANCE`.",
+          "example": "MOST_SALES",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "shopapp.ShopResponse": {
+      "properties": {
+        "shop": {
+          "allOf": [
+            {
+              "$ref": "#/definitions/shopapp.ShopDetail"
+            }
+          ],
+          "description": "Details of the shop."
+        }
+      },
+      "type": "object"
+    },
+    "shopapp.ShopReviewsResponse": {
+      "properties": {
+        "limit": {
+          "description": "Maximum number of reviews requested.",
+          "example": 20,
+          "type": "integer"
+        },
+        "next_cursor": {
+          "description": "Cursor Shop.app returns for the next page of reviews.",
+          "type": "string"
+        },
+        "reviews": {
+          "description": "Shopper reviews of the shop.",
+          "items": {
+            "$ref": "#/definitions/shopapp.ReviewItem"
+          },
+          "type": "array"
+        },
+        "shop_handle": {
+          "description": "Shop.app handle of the shop.",
+          "example": "marcnolan",
+          "type": "string"
+        },
+        "shop_id": {
+          "description": "Shop.app ID of the shop.",
+          "example": "186720",
+          "type": "string"
+        },
+        "total_count": {
+          "description": "Total number of reviews the shop has.",
+          "example": 15015,
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "shopapp.ShopSummary": {
+      "properties": {
+        "count": {
+          "description": "Number of sampled products from this shop.",
+          "example": 4,
+          "type": "integer"
+        },
+        "shop_id": {
+          "description": "Shop.app ID of the shop.",
+          "example": "3961166",
+          "type": "string"
+        },
+        "shop_name": {
+          "description": "Name of the shop.",
+          "example": "Start Fitness",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "shopapp.ShopTypeaheadItem": {
+      "properties": {
+        "collection": {
+          "allOf": [
+            {
+              "$ref": "#/definitions/shopapp.ShopCollection"
+            }
+          ],
+          "description": "Suggested collection. Set when `type` is `collection`."
+        },
+        "id": {
+          "description": "ID of the suggested product, collection or term.",
+          "example": "7438827651151",
+          "type": "string"
+        },
+        "position": {
+          "description": "Position of the suggestion in the list, starting at 1.",
+          "example": 1,
+          "type": "integer"
+        },
+        "product": {
+          "allOf": [
+            {
+              "$ref": "#/definitions/shopapp.ProductItem"
+            }
+          ],
+          "description": "Suggested product. Set when `type` is `product`."
+        },
+        "text": {
+          "description": "Text of the suggestion, such as a term or product title.",
+          "example": "loafer",
+          "type": "string"
+        },
+        "type": {
+          "description": "Kind of suggestion: `product`, `collection` or `term`.",
+          "example": "product",
+          "type": "string"
+        },
+        "url": {
+          "description": "Shop.app URL of the suggested product or collection.",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "shopapp.ShopTypeaheadResponse": {
+      "properties": {
+        "limit": {
+          "description": "Maximum number of suggestions requested.",
+          "example": 20,
+          "type": "integer"
+        },
+        "query": {
+          "description": "Text that was searched for within the shop.",
+          "example": "loafer",
+          "type": "string"
+        },
+        "shop_handle": {
+          "description": "Shop.app handle of the shop.",
+          "example": "marcnolan",
+          "type": "string"
+        },
+        "shop_id": {
+          "description": "Shop.app ID of the shop.",
+          "example": "186720",
+          "type": "string"
+        },
+        "suggestions": {
+          "description": "Typeahead suggestions from the shop.",
+          "items": {
+            "$ref": "#/definitions/shopapp.ShopTypeaheadItem"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "shopapp.SuggestResponse": {
+      "properties": {
+        "limit": {
+          "description": "Maximum number of suggestions requested.",
+          "example": 10,
+          "type": "integer"
+        },
+        "query": {
+          "description": "Partial search text that suggestions were requested for.",
+          "example": "sneakers",
+          "type": "string"
+        },
+        "suggestions": {
+          "description": "Search suggestions returned for the text.",
+          "items": {
+            "$ref": "#/definitions/shopapp.SuggestionItem"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "shopapp.SuggestionItem": {
+      "properties": {
+        "image": {
+          "description": "URL of the shop logo. Set for `shop` suggestions.",
+          "type": "string"
+        },
+        "rating": {
+          "description": "Average shopper rating of the shop. Set for `shop` suggestions.",
+          "example": 4.79,
+          "type": "number"
+        },
+        "shop_handle": {
+          "description": "Shop.app handle of the shop. Set for `shop` suggestions.",
+          "example": "gr21z45he0",
+          "type": "string"
+        },
+        "shop_id": {
+          "description": "Shop.app ID of the shop. Set for `shop` suggestions.",
+          "example": "365323",
+          "type": "string"
+        },
+        "shop_name": {
+          "description": "Name of the shop. Set for `shop` suggestions.",
+          "example": "Sneakers Plus",
+          "type": "string"
+        },
+        "text": {
+          "description": "Suggested search text or shop name.",
+          "example": "sneakers",
+          "type": "string"
+        },
+        "type": {
+          "description": "Kind of suggestion: `query` or `shop`.",
+          "example": "query",
+          "type": "string"
+        },
+        "url": {
+          "description": "Shop.app URL of the search results or shop page for the suggestion.",
+          "example": "https://shop.app/search/results?query=sneakers",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "shopapp.VariantItem": {
+      "properties": {
+        "available_for_sale": {
+          "description": "`true` when the variant can be bought.",
+          "type": "boolean"
+        },
+        "currency": {
+          "description": "Currency code of `price` and `original_price`.",
+          "type": "string"
+        },
+        "gid": {
+          "description": "Shopify global ID of the variant.",
+          "example": "gid://shopify/ProductVariant/34761278160941",
+          "type": "string"
+        },
+        "id": {
+          "description": "Shop.app variant ID.",
+          "example": "34761278160941",
+          "type": "string"
+        },
+        "image": {
+          "allOf": [
+            {
+              "$ref": "#/definitions/shopapp.ImageItem"
+            }
+          ],
+          "description": "Image of the variant."
+        },
+        "options": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "description": "Option values of the variant keyed by option name, for example `Size`.",
+          "type": "object"
+        },
+        "original_price": {
+          "description": "Price before the discount, in `currency`.",
+          "type": "number"
+        },
+        "price": {
+          "description": "Current price of the variant, in `currency`.",
+          "type": "number"
+        },
+        "requires_shipping": {
+          "description": "`true` when the variant has to be shipped.",
+          "type": "boolean"
+        },
+        "title": {
+          "description": "Variant title, for example `Black / 7 / 6E`.",
+          "example": "Black / 7 / 6E",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "shopapp.VariantsResponse": {
+      "properties": {
+        "limit": {
+          "description": "Maximum number of variants requested.",
+          "example": 50,
+          "type": "integer"
+        },
+        "product_id": {
+          "description": "Shop.app ID of the product.",
+          "example": "4596217053229",
+          "type": "string"
+        },
+        "variants": {
+          "description": "Variants of the product.",
+          "items": {
+            "$ref": "#/definitions/shopapp.VariantItem"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "shopapp.analysisResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/shopapp.AnalysisResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "shopapp.categoriesResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/shopapp.CategoriesResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "shopapp.productResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/shopapp.ProductDetailResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "shopapp.productShopResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/shopapp.ProductShopResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "shopapp.productVariantResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/shopapp.ProductVariantResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "shopapp.relatedResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/shopapp.RelatedResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "shopapp.reviewsResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/shopapp.ReviewsResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "shopapp.searchResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/shopapp.SearchResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "shopapp.shopLocationsResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/shopapp.ShopLocationsResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "shopapp.shopProductsResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/shopapp.ShopProductsResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "shopapp.shopResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/shopapp.ShopResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "shopapp.shopReviewsResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/shopapp.ShopReviewsResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "shopapp.shopTypeaheadResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/shopapp.ShopTypeaheadResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "shopapp.suggestionsResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/shopapp.SuggestResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "shopapp.variantsResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/shopapp.VariantsResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    }
+  },
+  "host": "api.crawlora.net",
+  "info": {
+    "contact": {
+      "email": "support@crawlora.net",
+      "name": "API Support",
+      "url": "https://crawlora.net"
+    },
+    "description": "Crawlora is a hosted web-data and SERP API: call documented REST endpoints and get normalized JSON instead of HTML to parse — across search/SERP, maps and local, e-commerce, app stores, social, media and finance. One API key; Crawlora runs the proxy rotation, headless browsers and parsing behind the scenes. Billed pay-on-success: charged only on a successful 2xx response, 1-10 credits per call, with a free tier of 2,000 credits per month and no card. A hosted MCP server (mcp.crawlora.net/mcp) exposes the same catalog as agent tools. Search endpoints accept `q` as a universal alias for whichever search-term parameter they document (`query`, `term`, `keyword`, or Amazon's `k`), so one parameter name works across the whole catalog; an explicitly supplied documented name always wins.",
+    "license": {
+      "name": "Crawlora Terms of Service",
+      "url": "https://crawlora.net/terms"
+    },
+    "termsOfService": "https://crawlora.net/terms",
+    "title": "Crawlora API",
+    "version": "1.2",
+    "x-logo": {
+      "altText": "Crawlora",
+      "backgroundColor": "#FFFFFF",
+      "url": "https://raw.githubusercontent.com/Crawlora-org/crawlora-mcp/main/assets/logo-400x400.png"
+    }
+  },
+  "paths": {
+    "/shop-app/analysis": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns a market snapshot derived from Shop.app search results, including price ranges, currencies, sale counts, discounts, and top shops. Limit defaults to 20 and accepts values up to 50.",
+        "operationId": "shop-app-analysis",
+        "parameters": [
+          {
+            "description": "Search query",
+            "in": "query",
+            "name": "query",
+            "required": true,
+            "type": "string",
+            "x-example": "sneakers"
+          },
+          {
+            "description": "Maximum products to analyze, defaults to 20 and supports up to 50",
+            "in": "query",
+            "name": "limit",
+            "type": "integer",
+            "x-example": 20
+          },
+          {
+            "default": true,
+            "description": "Request in-stock products",
+            "in": "query",
+            "name": "in_stock",
+            "type": "boolean",
+            "x-example": true
+          },
+          {
+            "default": false,
+            "description": "Request sale products",
+            "in": "query",
+            "name": "on_sale",
+            "type": "boolean",
+            "x-example": false
+          },
+          {
+            "default": false,
+            "description": "Accepted for compatibility; Shop.app no longer offers a separate deep search mode, so results are unchanged",
+            "in": "query",
+            "name": "deep_search",
+            "type": "boolean",
+            "x-example": false
+          },
+          {
+            "description": "API key required",
+            "in": "header",
+            "name": "x-api-key",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/shopapp.analysisResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Analyze Shop.app query results",
+        "tags": [
+          "shop-app"
+        ]
+      }
+    },
+    "/shop-app/categories": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns the Shop.app product category tree, with no parameters. Each category has its `id`, `gid`, `name`, `slug`, `image`, `has_children`, nested `children` and a `path` of ancestors. Ids are taken from Shopify product category GIDs where present.",
+        "operationId": "shop-app-categories",
+        "parameters": [
+          {
+            "description": "API key required",
+            "in": "header",
+            "name": "x-api-key",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/shopapp.categoriesResponseDoc"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List Shop.app categories",
+        "tags": [
+          "shop-app"
+        ]
+      }
+    },
+    "/shop-app/products/{id}": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns a Shop.app product by `id`: title, description, price and original price, currency, availability, images, option groups, rating, review count with reviews, related products and the selling shop. Pass `variant_id` to mark a variant as selected. Missing products return an error.",
+        "operationId": "shop-app-product",
+        "parameters": [
+          {
+            "description": "Product id",
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "type": "string",
+            "x-example": "4596217053229"
+          },
+          {
+            "description": "Variant id",
+            "in": "query",
+            "name": "variant_id",
+            "type": "string",
+            "x-example": "34761278160941"
+          },
+          {
+            "description": "API key required",
+            "in": "header",
+            "name": "x-api-key",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/shopapp.productResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get Shop.app product",
+        "tags": [
+          "shop-app"
+        ]
+      }
+    },
+    "/shop-app/products/{id}/related": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Lists products related to a Shop.app product, by `id`. `limit` defaults to 20 and is capped at 50. Each card has the product's id, title, price, original price, currency, `on_sale` flag, image, shop name and URL. A product page with no related items returns an error.",
+        "operationId": "shop-app-product-related",
+        "parameters": [
+          {
+            "description": "Product id",
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "type": "string",
+            "x-example": "4596217053229"
+          },
+          {
+            "description": "Maximum products, defaults to 20 and supports up to 50",
+            "in": "query",
+            "name": "limit",
+            "type": "integer",
+            "x-example": 20
+          },
+          {
+            "description": "API key required",
+            "in": "header",
+            "name": "x-api-key",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/shopapp.relatedResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List Shop.app related products",
+        "tags": [
+          "shop-app"
+        ]
+      }
+    },
+    "/shop-app/products/{id}/reviews": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Lists customer reviews for a Shop.app product, by `id`, up to `limit` (default 20, max 50). Each review has its rating, title, body, author, date, helpful count and variant label, where present. A product with no reviews returns an error.",
+        "operationId": "shop-app-product-reviews",
+        "parameters": [
+          {
+            "description": "Product id",
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "type": "string",
+            "x-example": "4596217053229"
+          },
+          {
+            "description": "Maximum reviews, defaults to 20 and supports up to 50",
+            "in": "query",
+            "name": "limit",
+            "type": "integer",
+            "x-example": 20
+          },
+          {
+            "description": "API key required",
+            "in": "header",
+            "name": "x-api-key",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/shopapp.reviewsResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List Shop.app product reviews",
+        "tags": [
+          "shop-app"
+        ]
+      }
+    },
+    "/shop-app/products/{id}/shop": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Finds the Shop.app merchant that sells a product, by the product `id`. Returns the shop's handle, name, description, logo, banner, rating, review count, storefront URL, and its collections. Unknown products, or ones with no public shop, return not found.",
+        "operationId": "shop-app-product-shop",
+        "parameters": [
+          {
+            "description": "Product id",
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "type": "string",
+            "x-example": "4596217053229"
+          },
+          {
+            "description": "API key required",
+            "in": "header",
+            "name": "x-api-key",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/shopapp.productShopResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get the Shop.app shop for a product",
+        "tags": [
+          "shop-app"
+        ]
+      }
+    },
+    "/shop-app/products/{id}/variant": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns the exact public product variant matching selected options. selected_options must be a JSON object when provided. Repeated option filters may also be sent as option.Name=value or option[Name]=value.",
+        "operationId": "shop-app-product-variant",
+        "parameters": [
+          {
+            "description": "Product id",
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "type": "string",
+            "x-example": "4596217053229"
+          },
+          {
+            "description": "Selected options JSON object",
+            "in": "query",
+            "name": "selected_options",
+            "type": "string",
+            "x-example": "{\"Colour\":\"Black\",\"Size\":\"7\",\"Width\":\"6E\"}"
+          },
+          {
+            "description": "API key required",
+            "in": "header",
+            "name": "x-api-key",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/shopapp.productVariantResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get a Shop.app product variant by selected options",
+        "tags": [
+          "shop-app"
+        ]
+      }
+    },
+    "/shop-app/products/{id}/variants": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns adjacent variants for a Shop.app product. selected_options must be a JSON object when provided. Repeated option filters may also be sent as option.Name=value or option[Name]=value.",
+        "operationId": "shop-app-product-variants",
+        "parameters": [
+          {
+            "description": "Product id",
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "type": "string",
+            "x-example": "4596217053229"
+          },
+          {
+            "description": "Selected options JSON object",
+            "in": "query",
+            "name": "selected_options",
+            "type": "string",
+            "x-example": "{\"Size\":\"7\"}"
+          },
+          {
+            "description": "Maximum variants, defaults to 50 and supports up to 100",
+            "in": "query",
+            "name": "limit",
+            "type": "integer",
+            "x-example": 50
+          },
+          {
+            "description": "API key required",
+            "in": "header",
+            "name": "x-api-key",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/shopapp.variantsResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List Shop.app product variants",
+        "tags": [
+          "shop-app"
+        ]
+      }
+    },
+    "/shop-app/search": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Searches Shop.app product results. Limit defaults to 20 and accepts values up to 50.",
+        "operationId": "shop-app-search",
+        "parameters": [
+          {
+            "description": "Search query",
+            "in": "query",
+            "name": "query",
+            "required": true,
+            "type": "string",
+            "x-example": "sneakers"
+          },
+          {
+            "description": "Maximum products, defaults to 20 and supports up to 50",
+            "in": "query",
+            "name": "limit",
+            "type": "integer",
+            "x-example": 20
+          },
+          {
+            "default": true,
+            "description": "Request in-stock products",
+            "in": "query",
+            "name": "in_stock",
+            "type": "boolean",
+            "x-example": true
+          },
+          {
+            "default": false,
+            "description": "Request sale products",
+            "in": "query",
+            "name": "on_sale",
+            "type": "boolean",
+            "x-example": false
+          },
+          {
+            "default": false,
+            "description": "Accepted for compatibility; Shop.app no longer offers a separate deep search mode, so results are unchanged",
+            "in": "query",
+            "name": "deep_search",
+            "type": "boolean",
+            "x-example": false
+          },
+          {
+            "description": "API key required",
+            "in": "header",
+            "name": "x-api-key",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/shopapp.searchResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Search Shop.app products",
+        "tags": [
+          "shop-app"
+        ]
+      }
+    },
+    "/shop-app/shops/{handle}": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns a Shop.app merchant profile by shop `handle`: name, description, logo, banner, rating, review count, storefront and Shop.app URLs, and collection summaries when the shop page lists them. Unknown handles return an error.",
+        "operationId": "shop-app-shop",
+        "parameters": [
+          {
+            "description": "Shop handle",
+            "in": "path",
+            "name": "handle",
+            "required": true,
+            "type": "string",
+            "x-example": "marcnolan"
+          },
+          {
+            "description": "API key required",
+            "in": "header",
+            "name": "x-api-key",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/shopapp.shopResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get Shop.app shop",
+        "tags": [
+          "shop-app"
+        ]
+      }
+    },
+    "/shop-app/shops/{handle}/collections/{collection_id}/products": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Lists products in one collection of a Shop.app merchant, by shop `handle` and `collection_id`. `limit` defaults to 30 (max 60), `sort_by` is `MOST_SALES` (default), `PRICE_LOW_TO_HIGH`, `PRICE_HIGH_TO_LOW` or `RELEVANCE`, and `in_stock` defaults to true. Each card has its title, price, original price, image and URL.",
+        "operationId": "shop-app-collection-products",
+        "parameters": [
+          {
+            "description": "Shop handle",
+            "in": "path",
+            "name": "handle",
+            "required": true,
+            "type": "string",
+            "x-example": "marcnolan"
+          },
+          {
+            "description": "Collection id",
+            "in": "path",
+            "name": "collection_id",
+            "required": true,
+            "type": "string",
+            "x-example": "292518002767"
+          },
+          {
+            "description": "Maximum products, defaults to 30 and supports up to 60",
+            "in": "query",
+            "name": "limit",
+            "type": "integer",
+            "x-example": 30
+          },
+          {
+            "default": "MOST_SALES",
+            "description": "Sort mode",
+            "enum": [
+              "MOST_SALES",
+              "PRICE_LOW_TO_HIGH",
+              "PRICE_HIGH_TO_LOW",
+              "RELEVANCE"
+            ],
+            "in": "query",
+            "name": "sort_by",
+            "type": "string",
+            "x-example": "MOST_SALES"
+          },
+          {
+            "default": true,
+            "description": "Request in-stock products",
+            "in": "query",
+            "name": "in_stock",
+            "type": "boolean",
+            "x-example": true
+          },
+          {
+            "description": "API key required",
+            "in": "header",
+            "name": "x-api-key",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/shopapp.shopProductsResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List Shop.app collection products",
+        "tags": [
+          "shop-app"
+        ]
+      }
+    },
+    "/shop-app/shops/{handle}/locations": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns the public retail locations of a Shop.app merchant by shop handle, up to `limit` (default 10, max 50). Each location has its id, name, latitude and longitude, and street address; the response also carries the total count and a cursor for the next page. A shop with no public retail locations returns an error.",
+        "operationId": "shop-app-shop-locations",
+        "parameters": [
+          {
+            "description": "Shop handle",
+            "in": "path",
+            "name": "handle",
+            "required": true,
+            "type": "string",
+            "x-example": "marcnolan"
+          },
+          {
+            "description": "Maximum locations, defaults to 10 and supports up to 50",
+            "in": "query",
+            "name": "limit",
+            "type": "integer",
+            "x-example": 10
+          },
+          {
+            "description": "API key required",
+            "in": "header",
+            "name": "x-api-key",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/shopapp.shopLocationsResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List Shop.app shop locations",
+        "tags": [
+          "shop-app"
+        ]
+      }
+    },
+    "/shop-app/shops/{handle}/products": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Lists products from a Shop.app merchant, by shop `handle`. `limit` defaults to 30 (max 60), `sort_by` is `MOST_SALES` (default), `PRICE_LOW_TO_HIGH`, `PRICE_HIGH_TO_LOW` or `RELEVANCE`, and `in_stock` defaults to true. Each card has its id, title, price, original price, image and URL. An invalid `sort_by` is rejected.",
+        "operationId": "shop-app-shop-products",
+        "parameters": [
+          {
+            "description": "Shop handle",
+            "in": "path",
+            "name": "handle",
+            "required": true,
+            "type": "string",
+            "x-example": "marcnolan"
+          },
+          {
+            "description": "Maximum products, defaults to 30 and supports up to 60",
+            "in": "query",
+            "name": "limit",
+            "type": "integer",
+            "x-example": 30
+          },
+          {
+            "default": "MOST_SALES",
+            "description": "Sort mode",
+            "enum": [
+              "MOST_SALES",
+              "PRICE_LOW_TO_HIGH",
+              "PRICE_HIGH_TO_LOW",
+              "RELEVANCE"
+            ],
+            "in": "query",
+            "name": "sort_by",
+            "type": "string",
+            "x-example": "MOST_SALES"
+          },
+          {
+            "default": true,
+            "description": "Request in-stock products",
+            "in": "query",
+            "name": "in_stock",
+            "type": "boolean",
+            "x-example": true
+          },
+          {
+            "description": "API key required",
+            "in": "header",
+            "name": "x-api-key",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/shopapp.shopProductsResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List Shop.app shop products",
+        "tags": [
+          "shop-app"
+        ]
+      }
+    },
+    "/shop-app/shops/{handle}/reviews": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Lists customer reviews for a Shop.app merchant, by shop `handle`, up to `limit` (default 20, max 50). Each review has its rating, body, author, date, helpful count and the product reviewed. Also returns `total_count` and `next_cursor`. Unknown shops return not found.",
+        "operationId": "shop-app-shop-reviews",
+        "parameters": [
+          {
+            "description": "Shop handle",
+            "in": "path",
+            "name": "handle",
+            "required": true,
+            "type": "string",
+            "x-example": "marcnolan"
+          },
+          {
+            "description": "Maximum reviews, defaults to 20 and supports up to 50",
+            "in": "query",
+            "name": "limit",
+            "type": "integer",
+            "x-example": 20
+          },
+          {
+            "description": "API key required",
+            "in": "header",
+            "name": "x-api-key",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/shopapp.shopReviewsResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List Shop.app shop reviews",
+        "tags": [
+          "shop-app"
+        ]
+      }
+    },
+    "/shop-app/shops/{handle}/typeahead": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns search suggestions inside one Shop.app shop, for the shop `handle` and required `query`. `limit` defaults to 20, which is also the maximum. Suggestions are `type` term, product or collection, with text, position and a product or collection object where relevant. Unknown shops return not found.",
+        "operationId": "shop-app-shop-typeahead",
+        "parameters": [
+          {
+            "description": "Shop handle",
+            "in": "path",
+            "name": "handle",
+            "required": true,
+            "type": "string",
+            "x-example": "marcnolan"
+          },
+          {
+            "description": "Typeahead query",
+            "in": "query",
+            "name": "query",
+            "required": true,
+            "type": "string",
+            "x-example": "loafer"
+          },
+          {
+            "description": "Maximum suggestions, defaults to 20 and supports up to 20",
+            "in": "query",
+            "name": "limit",
+            "type": "integer",
+            "x-example": 20
+          },
+          {
+            "description": "API key required",
+            "in": "header",
+            "name": "x-api-key",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/shopapp.shopTypeaheadResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Suggest products and collections inside a Shop.app shop",
+        "tags": [
+          "shop-app"
+        ]
+      }
+    },
+    "/shop-app/suggestions": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns Shop.app autocomplete suggestions for the required `query`. `limit` defaults to 10 and is capped at 20. Each suggestion is either a search query or a shop, with its `text`, `type`, URL and, for shops, the shop handle, name, rating and image.",
+        "operationId": "shop-app-suggestions",
+        "parameters": [
+          {
+            "description": "Search query",
+            "in": "query",
+            "name": "query",
+            "required": true,
+            "type": "string",
+            "x-example": "sneakers"
+          },
+          {
+            "description": "Maximum suggestions, defaults to 10 and supports up to 20",
+            "in": "query",
+            "name": "limit",
+            "type": "integer",
+            "x-example": 10
+          },
+          {
+            "description": "API key required",
+            "in": "header",
+            "name": "x-api-key",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/shopapp.suggestionsResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Suggest Shop.app searches",
+        "tags": [
+          "shop-app"
+        ]
+      }
+    }
+  },
+  "schemes": [
+    "https"
+  ],
+  "securityDefinitions": {
+    "ApiKeyAuth": {
+      "in": "header",
+      "name": "x-api-key",
+      "type": "apiKey"
+    }
+  },
+  "swagger": "2.0",
+  "tags": [
+    {
+      "name": "shop-app"
+    }
+  ]
+}

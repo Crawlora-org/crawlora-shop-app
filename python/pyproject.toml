@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools>=77", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "crawlora-shop-app"
+version = "0.1.0"
+description = "Python client for Crawlora's hosted Shop.app API. Access cross-merchant product discovery, variants, reviews, shops and collections."
+readme = "README.md"
+keywords = ["crawlora", "api-client", "sdk", "web-scraping", "scraping-api", "shop-app", "shop-app-api", "shop-app-scraper", "shop-app-data", "shop-app-variants", "shop-app-reviews", "shop-app-shops-collections"]
+requires-python = ">=3.10"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Crawlora" }]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Typing :: Typed",
+]
+dependencies = ["typing-extensions>=4.7; python_version < '3.11'"]
+
+[project.optional-dependencies]
+async = ["httpx>=0.27"]
+test = ["mypy>=1.11", "pytest>=8"]
+
+[project.urls]
+Homepage = "https://crawlora.net/?utm_source=pypi&utm_medium=referral&utm_campaign=platform-clients&utm_content=shop-app-python-homepage"
+Documentation = "https://crawlora.net/docs?utm_source=pypi&utm_medium=referral&utm_campaign=platform-clients&utm_content=shop-app-python-api-docs"
+Repository = "https://github.com/Crawlora-org/crawlora-shop-app"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["crawlora_shop_app"]
+
+[tool.setuptools.package-data]
+"crawlora_shop_app" = ["py.typed", "*.pyi"]
