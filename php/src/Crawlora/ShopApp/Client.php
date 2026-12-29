@@ -26,7 +26,7 @@ final class Client
     private ?\Closure $transport;
 
     public const PLATFORM = 'shop-app';
-    public const VERSION = '0.1.0';
+    public const VERSION = '0.2.0';
     public const OPERATION_COUNT = 16;
     public const OPERATION_IDS = ["shop-app-analysis", "shop-app-categories", "shop-app-collection-products", "shop-app-product", "shop-app-product-related", "shop-app-product-reviews", "shop-app-product-shop", "shop-app-product-variant", "shop-app-product-variants", "shop-app-search", "shop-app-shop", "shop-app-shop-locations", "shop-app-shop-products", "shop-app-shop-reviews", "shop-app-shop-typeahead", "shop-app-suggestions"];
 
@@ -57,7 +57,7 @@ JSON, true, 512, JSON_THROW_ON_ERROR);
         $url = $this->buildUrl($operation, $params);
         $headers = [
             'x-api-key: ' . $this->apiKey,
-            'User-Agent: crawlora-shop-app-php/0.1.0',
+            'User-Agent: crawlora-shop-app-php/0.2.0',
             'Accept: ' . (in_array('text/plain', $operation['produces'], true) ? 'application/json, text/plain' : 'application/json'),
         ];
         if ($payload !== null) {

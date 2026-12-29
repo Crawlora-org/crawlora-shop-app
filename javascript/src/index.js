@@ -9,7 +9,7 @@ import {
 
 export class ShopAppClient extends CrawloraClient {
   constructor(options = {}) {
-    super({ ...options, userAgent: options.userAgent ?? "crawlora-shop-app-js/0.1.0" });
+    super({ ...options, userAgent: options.userAgent ?? "crawlora-shop-app-js/0.2.0" });
     this["analysis"] = (...args) => this.request("shop-app-analysis", ...args);
     this["categories"] = (...args) => this.request("shop-app-categories", ...args);
     this["product"] = (...args) => this.request("shop-app-product", ...args);
@@ -38,5 +38,5 @@ export {
   CrawloraServerError
 };
 export { groups, operations, operationCount, OperationIds } from "./operations.js";
-export const VERSION = "0.1.0";
+export const VERSION = "0.2.0";
 export default ShopAppClient;

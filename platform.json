@@ -2,12 +2,12 @@
   "api_path_prefix": "/shop-app/",
   "async_class_name": "AsyncShopAppClient",
   "class_name": "ShopAppClient",
-  "contract_revision": "6173d79ccc431ffcfb76db944da2003093bd9899",
+  "contract_revision": "sha256:2582bb7a6738c3660ae34486a9a249587cc8916194cafdc43b79fd793bc6aad1",
   "coverage_summary": "cross-merchant product discovery, variants, reviews, shops and collections",
   "display_name": "Shop.app",
   "general_sdk_version": "1.50.0-sdk.1",
   "golang_module_name": "github.com/Crawlora-org/crawlora-shop-app",
-  "golang_version": "0.1.0",
+  "golang_version": "0.2.0",
   "group_name": "shopApp",
   "java_description": "Java client for Crawlora's hosted Shop.app API. Access cross-merchant product discovery, variants, reviews, shops and collections. Requires a Crawlora API key.",
   "maven_artifact_id": "crawlora-shop-app",
@@ -18,10 +18,27 @@
   "php_repository": "https://github.com/Crawlora-org/crawlora-shop-app",
   "platform": "shop-app",
   "python_name": "crawlora-shop-app",
+  "releases": [
+    {
+      "changes": [
+        "Updated operation contracts: shop-app-analysis, shop-app-categories, shop-app-collection-products, shop-app-product, shop-app-product-related, shop-app-product-reviews, shop-app-product-shop, shop-app-product-variant, shop-app-product-variants, shop-app-search, shop-app-shop, shop-app-shop-locations, shop-app-shop-products, shop-app-shop-reviews, shop-app-shop-typeahead, shop-app-suggestions."
+      ],
+      "date": "2026-12-29",
+      "version": "0.2.0"
+    },
+    {
+      "changes": [
+        "Initial Shop.app platform clients for Crawlora's hosted API across JavaScript/TypeScript, Python, Go, Ruby, Java, PHP, and Rust.",
+        "Includes typed endpoint methods generated from contract revision `6173d79ccc431ffcfb76db944da2003093bd9899`."
+      ],
+      "date": "2026-10-07",
+      "version": "0.1.0"
+    }
+  ],
   "repository": "https://github.com/Crawlora-org/crawlora-shop-app",
   "ruby_gem_name": "crawlora-shop-app",
   "rust_crate_name": "crawlora-shop-app",
   "rust_module_name": "crawlora_shop_app",
-  "source_contract_sha256": "0d2695295707f928ab367d0180c1483ae97d31e484480b1dc5f81127b486ef29",
-  "version": "0.1.0"
+  "source_contract_sha256": "daaa3e1a90a02fb005dc7913226df259e4e465b4c62e35edeee1cb308301e859",
+  "version": "0.2.0"
 }

@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "crawlora-shop-app"
-version = "0.1.0"
+version = "0.2.0"
 description = "Python client for Crawlora's hosted Shop.app API. Access cross-merchant product discovery, variants, reviews, shops and collections."
 readme = "README.md"
 keywords = ["crawlora", "api-client", "sdk", "web-scraping", "scraping-api", "shop-app", "shop-app-api", "shop-app-scraper", "shop-app-data", "shop-app-variants", "shop-app-reviews", "shop-app-shops-collections"]

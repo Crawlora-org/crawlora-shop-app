@@ -2,7 +2,7 @@
 
 This reference lists all 16 public Shop.app API endpoints exposed by the JavaScript/TypeScript, Python, Go, Ruby, Java, PHP, and Rust clients, including the `@crawlora-org/shop-app`, `crawlora-shop-app`, and `crawlora-shop-app` packages. The clients call Crawlora's hosted API. Set `CRAWLORA_API_KEY` to a key for your Crawlora account before making requests. Service usage is billed under that account. These clients do not run a browser or scrape Shop.app locally; Crawlora is independent from and not endorsed by Shop.app or its owners.
 
-The package tracks the public API contract revision `6173d79ccc431ffcfb76db944da2003093bd9899` bundled with release `0.1.0`. Maintainers can preview daily contract updates with the repository's `Sync live API contract` workflow; unchanged contracts do not produce package releases.
+The package tracks the public API contract revision `sha256:2582bb7a6738c3660ae34486a9a249587cc8916194cafdc43b79fd793bc6aad1` bundled with release `0.2.0`. Maintainers can preview daily contract updates with the repository's `Sync live API contract` workflow; unchanged contracts do not produce package releases.
 
 All language packages expose the selected public API operations in the bundled contract. JavaScript uses camelCase methods, Python and Rust use snake_case methods. JavaScript, Python, and Rust methods are grouped under `shop-app`; Rust uses typed parameter structs and returns the complete HTTP response.
 

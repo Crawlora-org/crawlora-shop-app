@@ -11,8 +11,16 @@
         "data": {
           "description": "Data is the response data (can be any object or null)\n@example {\"id\": 1, \"name\": \"John Doe\"}"
         },
+        "error_code": {
+          "description": "ErrorCode is a stable text code for the failure. Only errors have it.",
+          "type": "string"
+        },
         "msg": {
           "description": "Msg is the message that describes the result of the request\n@example \"Request successful\""
+        },
+        "retryable": {
+          "description": "Retryable tells whether the same request may succeed later without a change. Only errors have it.",
+          "type": "boolean"
         }
       },
       "type": "object"
@@ -1509,13 +1517,6 @@
             "name": "deep_search",
             "type": "boolean",
             "x-example": false
-          },
-          {
-            "description": "API key required",
-            "in": "header",
-            "name": "x-api-key",
-            "required": true,
-            "type": "string"
           }
         ],
         "produces": [
@@ -1565,15 +1566,6 @@
         ],
         "description": "Returns the Shop.app product category tree, with no parameters. Each category has its `id`, `gid`, `name`, `slug`, `image`, `has_children`, nested `children` and a `path` of ancestors. Ids are taken from Shopify product category GIDs where present.",
         "operationId": "shop-app-categories",
-        "parameters": [
-          {
-            "description": "API key required",
-            "in": "header",
-            "name": "x-api-key",
-            "required": true,
-            "type": "string"
-          }
-        ],
         "produces": [
           "application/json"
         ],
@@ -1630,13 +1622,6 @@
             "name": "variant_id",
             "type": "string",
             "x-example": "34761278160941"
-          },
-          {
-            "description": "API key required",
-            "in": "header",
-            "name": "x-api-key",
-            "required": true,
-            "type": "string"
           }
         ],
         "produces": [
@@ -1707,13 +1692,6 @@
             "name": "limit",
             "type": "integer",
             "x-example": 20
-          },
-          {
-            "description": "API key required",
-            "in": "header",
-            "name": "x-api-key",
-            "required": true,
-            "type": "string"
           }
         ],
         "produces": [
@@ -1778,13 +1756,6 @@
             "name": "limit",
             "type": "integer",
             "x-example": 20
-          },
-          {
-            "description": "API key required",
-            "in": "header",
-            "name": "x-api-key",
-            "required": true,
-            "type": "string"
           }
         ],
         "produces": [
@@ -1842,13 +1813,6 @@
             "required": true,
             "type": "string",
             "x-example": "4596217053229"
-          },
-          {
-            "description": "API key required",
-            "in": "header",
-            "name": "x-api-key",
-            "required": true,
-            "type": "string"
           }
         ],
         "produces": [
@@ -1919,13 +1883,6 @@
             "name": "selected_options",
             "type": "string",
             "x-example": "{\"Colour\":\"Black\",\"Size\":\"7\",\"Width\":\"6E\"}"
-          },
-          {
-            "description": "API key required",
-            "in": "header",
-            "name": "x-api-key",
-            "required": true,
-            "type": "string"
           }
         ],
         "produces": [
@@ -2003,13 +1960,6 @@
             "name": "limit",
             "type": "integer",
             "x-example": 50
-          },
-          {
-            "description": "API key required",
-            "in": "header",
-            "name": "x-api-key",
-            "required": true,
-            "type": "string"
           }
         ],
         "produces": [
@@ -2098,13 +2048,6 @@
             "name": "deep_search",
             "type": "boolean",
             "x-example": false
-          },
-          {
-            "description": "API key required",
-            "in": "header",
-            "name": "x-api-key",
-            "required": true,
-            "type": "string"
           }
         ],
         "produces": [
@@ -2162,13 +2105,6 @@
             "required": true,
             "type": "string",
             "x-example": "marcnolan"
-          },
-          {
-            "description": "API key required",
-            "in": "header",
-            "name": "x-api-key",
-            "required": true,
-            "type": "string"
           }
         ],
         "produces": [
@@ -2269,13 +2205,6 @@
             "name": "in_stock",
             "type": "boolean",
             "x-example": true
-          },
-          {
-            "description": "API key required",
-            "in": "header",
-            "name": "x-api-key",
-            "required": true,
-            "type": "string"
           }
         ],
         "produces": [
@@ -2340,13 +2269,6 @@
             "name": "limit",
             "type": "integer",
             "x-example": 10
-          },
-          {
-            "description": "API key required",
-            "in": "header",
-            "name": "x-api-key",
-            "required": true,
-            "type": "string"
           }
         ],
         "produces": [
@@ -2439,13 +2361,6 @@
             "name": "in_stock",
             "type": "boolean",
             "x-example": true
-          },
-          {
-            "description": "API key required",
-            "in": "header",
-            "name": "x-api-key",
-            "required": true,
-            "type": "string"
           }
         ],
         "produces": [
@@ -2510,13 +2425,6 @@
             "name": "limit",
             "type": "integer",
             "x-example": 20
-          },
-          {
-            "description": "API key required",
-            "in": "header",
-            "name": "x-api-key",
-            "required": true,
-            "type": "string"
           }
         ],
         "produces": [
@@ -2595,13 +2503,6 @@
             "name": "limit",
             "type": "integer",
             "x-example": 20
-          },
-          {
-            "description": "API key required",
-            "in": "header",
-            "name": "x-api-key",
-            "required": true,
-            "type": "string"
           }
         ],
         "produces": [
@@ -2672,13 +2573,6 @@
             "name": "limit",
             "type": "integer",
             "x-example": 10
-          },
-          {
-            "description": "API key required",
-            "in": "header",
-            "name": "x-api-key",
-            "required": true,
-            "type": "string"
           }
         ],
         "produces": [

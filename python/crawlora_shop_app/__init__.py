@@ -6,10 +6,10 @@ from .operations import OPERATION_COUNT, OPERATION_IDS, PLATFORM
 
 Client = ShopAppClient
 AsyncClient = AsyncShopAppClient
-__version__ = '0.1.0'
+__version__ = '0.2.0'
 DISPLAY_NAME = 'Shop.app'
 PLATFORM = 'shop-app'
-CONTRACT_REVISION = '6173d79ccc431ffcfb76db944da2003093bd9899'
+CONTRACT_REVISION = 'sha256:2582bb7a6738c3660ae34486a9a249587cc8916194cafdc43b79fd793bc6aad1'
 
 __all__ = [
     "ShopAppClient", "AsyncShopAppClient", "Client", "AsyncClient",

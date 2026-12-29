@@ -7,7 +7,7 @@ from .async_client import AsyncCrawloraClient
 class ShopAppClient(CrawloraClient):
     """Synchronous Shop.app API client."""
     def __init__(self, *args: Any, **kwargs: Any) -> None:
-        kwargs.setdefault('user_agent', 'crawlora-shop-app-python/0.1.0')
+        kwargs.setdefault('user_agent', 'crawlora-shop-app-python/0.2.0')
         super().__init__(*args, **kwargs)
 
     def analysis(self, **params: Any) -> Any:
@@ -109,7 +109,7 @@ class ShopAppClient(CrawloraClient):
 class AsyncShopAppClient(AsyncCrawloraClient):
     """Asynchronous Shop.app API client."""
     def __init__(self, *args: Any, **kwargs: Any) -> None:
-        kwargs.setdefault('user_agent', 'crawlora-shop-app-python/0.1.0')
+        kwargs.setdefault('user_agent', 'crawlora-shop-app-python/0.2.0')
         super().__init__(*args, **kwargs)
 
     async def analysis(self, **params: Any) -> Any:

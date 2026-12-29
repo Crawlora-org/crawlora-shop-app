@@ -10,7 +10,7 @@ Official Crawlora client packages for the hosted Shop.app API. Access 16 API end
 - Python: [`crawlora-shop-app`](python/README.md)
 - Go: [`github.com/Crawlora-org/crawlora-shop-app`](go.mod)
 - Ruby: [`crawlora-shop-app`](ruby/README.md)
-- Java: [`net.crawlora:crawlora-shop-app:0.1.0`](java/README.md)
+- Java: [`net.crawlora:crawlora-shop-app:0.2.0`](java/README.md)
 - PHP: [`crawlora/shop-app`](php/README.md)
 - Rust: [`crawlora-shop-app`](rust/README.md)
 
